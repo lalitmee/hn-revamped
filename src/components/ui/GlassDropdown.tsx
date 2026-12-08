@@ -16,6 +16,7 @@ interface GlassDropdownProps<T extends string> {
   leadingIcon?: string;
   ariaLabel?: string;
   size?: 'sm' | 'md';
+  compactBelowXl?: boolean;
 }
 
 export function GlassDropdown<T extends string>({
@@ -25,6 +26,7 @@ export function GlassDropdown<T extends string>({
   leadingIcon = 'history',
   ariaLabel = 'Select option',
   size = 'md',
+  compactBelowXl = false,
 }: GlassDropdownProps<T>) {
   const [isOpen, setIsOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -57,11 +59,18 @@ export function GlassDropdown<T extends string>({
       <button
         type="button"
         aria-label={ariaLabel}
+        title={compactBelowXl ? selectedOption?.label : undefined}
         aria-expanded={isOpen}
         onClick={() => setIsOpen((prev) => !prev)}
         style={{ color: 'var(--text-primary)' }}
         className={`liquid-glass ${
-          size === 'sm' ? 'h-8 px-3 gap-1.5' : 'h-9 px-3.5 gap-2'
+          compactBelowXl
+            ? size === 'sm'
+              ? 'w-8 h-8 px-0 justify-center xl:w-auto xl:px-3 xl:gap-1.5'
+              : 'w-9 h-9 px-0 justify-center xl:w-auto xl:px-3.5 xl:gap-2'
+            : size === 'sm'
+              ? 'h-8 px-3 gap-1.5'
+              : 'h-9 px-3.5 gap-2'
         } rounded-full inline-flex items-center text-xs font-semibold cursor-pointer select-none shrink-0`}
       >
         <span
@@ -70,12 +79,14 @@ export function GlassDropdown<T extends string>({
         >
           {leadingIcon}
         </span>
-        <span className="leading-none whitespace-nowrap max-w-[140px] truncate">
+        <span
+          className={`${compactBelowXl ? 'hidden xl:inline' : ''} leading-none whitespace-nowrap max-w-[140px] truncate`}
+        >
           {selectedOption?.label}
         </span>
         <span
           style={{ color: 'var(--text-muted)' }}
-          className={`material-symbols-rounded text-[15px] transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`}
+          className={`${compactBelowXl ? 'hidden xl:inline' : ''} material-symbols-rounded text-[15px] transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`}
         >
           expand_more
         </span>

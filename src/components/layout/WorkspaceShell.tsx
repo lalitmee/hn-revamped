@@ -855,7 +855,7 @@ export const WorkspaceShell: React.FC = () => {
             onClose={closeOverlay}
           />
         ) : preferences.layoutMode === 'split' ? (
-          <main className="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-12 overflow-hidden">
+          <main className="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-12 lg:portrait:grid-cols-1 lg:portrait:grid-rows-[minmax(0,38%)_minmax(0,62%)] overflow-hidden">
             {/* Sticky / Independently Contained Left Feed Pane */}
             <section
               style={{ borderColor: 'var(--border-subtle)' }}
@@ -865,7 +865,7 @@ export const WorkspaceShell: React.FC = () => {
               onTouchCancel={() => {
                 feedTouchStartRef.current = null;
               }}
-              className={`touch-pan-y custom-scrollbar mobile-feed-scroll lg:col-span-5 xl:col-span-5 lg:border-r h-full overflow-y-auto overscroll-contain ${selectedStory ? 'hidden lg:block' : ''}`}
+              className={`touch-pan-y custom-scrollbar mobile-feed-scroll lg:col-span-5 xl:col-span-5 lg:border-r lg:portrait:col-span-1 lg:portrait:border-r-0 lg:portrait:border-b h-full overflow-y-auto overscroll-contain ${selectedStory ? 'hidden lg:block' : ''}`}
             >
               <StoryFeedPane
                 stories={visibleStories}
@@ -886,7 +886,7 @@ export const WorkspaceShell: React.FC = () => {
             </section>
 
             {/* Independently Scrollable Right Detail & Reader Pane */}
-            <section className="hidden lg:flex lg:flex-col lg:col-span-7 xl:col-span-7 h-full overflow-hidden">
+            <section className="hidden lg:flex lg:flex-col lg:col-span-7 xl:col-span-7 lg:portrait:col-span-1 h-full overflow-hidden">
               <StoryDetailPane
                 story={selectedStory}
                 loading={loadingDetail}

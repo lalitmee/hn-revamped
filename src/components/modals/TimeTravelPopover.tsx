@@ -14,6 +14,7 @@ interface TimeTravelPopoverProps {
   activePreset: TimeTravelPreset;
   onSelectPreset: (preset: TimeTravelPreset) => void;
   mobileSheet?: boolean;
+  compactBelowXl?: boolean;
 }
 
 const PRESET_OPTIONS: GlassDropdownOption<TimeTravelPreset>[] = [
@@ -28,6 +29,7 @@ export const TimeTravelPopover: React.FC<TimeTravelPopoverProps> = ({
   activePreset,
   onSelectPreset,
   mobileSheet = false,
+  compactBelowXl = false,
 }) => {
   const [isOpen, setIsOpen] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
@@ -40,6 +42,7 @@ export const TimeTravelPopover: React.FC<TimeTravelPopoverProps> = ({
         onChange={onSelectPreset}
         leadingIcon="history"
         ariaLabel="Time travel front page"
+        compactBelowXl={compactBelowXl}
       />
     );
 

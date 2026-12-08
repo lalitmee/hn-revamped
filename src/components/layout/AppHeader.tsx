@@ -277,9 +277,12 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
           document.body
         )}
       <div className="hidden lg:flex items-center gap-3 min-w-0">
-        <div className="flex items-center gap-2.5 pr-1 shrink-0">
+        <div
+          title="HN Revamped"
+          className="flex items-center gap-2.5 pr-1 shrink-0"
+        >
           <img src="/icon.svg" alt="" className="w-8 h-8 rounded-xl" />
-          <span className="font-bold text-base tracking-tight">
+          <span className="hidden xl:inline font-bold text-base tracking-tight">
             HN Revamped
           </span>
         </div>
@@ -318,12 +321,14 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
             shortcut="⌘K"
             onClick={onOpenSearch}
             title="Search Hacker News (⌘K or /)"
+            className="w-9 px-0 gap-0 justify-center xl:w-auto xl:px-3.5 xl:gap-2 [&>kbd]:hidden xl:[&>kbd]:inline-flex"
           >
-            Search
+            <span className="hidden xl:inline">Search</span>
           </GlassButton>
         </div>
         <div className="hidden lg:block">
           <TimeTravelPopover
+            compactBelowXl
             activePreset={timeTravelPreset}
             onSelectPreset={onSelectTimeTravel}
           />
@@ -342,8 +347,9 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
             iconAccent={!isAppearanceOpen}
             onClick={onOpenAppearance}
             title="Theme, Typography & Filter Studio (t)"
+            className="w-9 px-0 gap-0 justify-center xl:w-auto xl:px-3.5 xl:gap-2"
           >
-            Appearance
+            <span className="hidden xl:inline">Appearance</span>
           </GlassButton>
         </div>
         <button
