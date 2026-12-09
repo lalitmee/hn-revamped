@@ -4,7 +4,7 @@
   <p>A fast, Google Material-inspired modern web client for Hacker News featuring dual-pane reading, e-reader themes, front-page time travel, and a paragraph-synced audio reader.</p>
 
   <p>
-    <a href="https://hn-revamped.vercel.app">
+    <a href="https://hn.lalitmee.com">
       <img src="public/screenshots/article-reader.png" width="90%" alt="Open HN Revamped: article reader in the default Obsidian Slate dark theme">
     </a>
   </p>

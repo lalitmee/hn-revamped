@@ -7,6 +7,11 @@ export const metadata: Metadata = {
   description:
     'A fast, readable, Google Material-inspired Hacker News client with Split-Pane & Zen modes, E-Reader & Code themes, and built-in Article Reader View.',
   manifest: '/manifest.webmanifest',
+  appleWebApp: {
+    capable: true,
+    title: 'HN Revamped',
+    statusBarStyle: 'default',
+  },
   icons: {
     icon: [
       { url: '/icon.svg', type: 'image/svg+xml' },

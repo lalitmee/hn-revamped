@@ -2,11 +2,13 @@ import type { MetadataRoute } from 'next';
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
+    id: '/',
     name: 'HN Revamped',
     short_name: 'HN Revamped',
     description:
       'A fast, readable Hacker News client with split-pane and reader modes.',
     start_url: '/',
+    scope: '/',
     display: 'standalone',
     orientation: 'any',
     background_color: '#101114',
