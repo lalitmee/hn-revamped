@@ -1,5 +1,5 @@
-import { afterEach, expect, it, vi } from 'vitest';
 import { NextRequest } from 'next/server';
+import { afterEach, expect, it, vi } from 'vitest';
 import { GET, maxDuration } from '../route';
 
 vi.mock('@/lib/reader-extractor', () => ({

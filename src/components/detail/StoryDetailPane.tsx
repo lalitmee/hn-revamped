@@ -1,23 +1,22 @@
 'use client';
 
-import React, {
-  startTransition,
-  useState,
-  useEffect,
-  useRef,
-  useCallback,
-} from 'react';
-import { DetailTab, HNStoryWithComments, ThreadCollapseMode } from '@/types/hn';
-import { formatCommentHtml } from '@/lib/html-sanitizer';
+import type React from 'react';
+import { startTransition, useEffect, useRef, useState } from 'react';
 import { formatRelativeTime } from '@/components/feed/StoryPillRow';
-import { CommentTree } from './CommentTree';
-import { ArticleReaderView } from './ArticleReaderView';
 import {
   GlassSegmentedControl,
-  SegmentedItem,
+  type SegmentedItem,
 } from '@/components/ui/GlassSegmentedControl';
-import { SafeViewTransition } from '@/components/ui/ViewTransitionWrapper';
 import { MobileBottomSheet } from '@/components/ui/MobileBottomSheet';
+import { SafeViewTransition } from '@/components/ui/ViewTransitionWrapper';
+import { formatCommentHtml } from '@/lib/html-sanitizer';
+import type {
+  DetailTab,
+  HNStoryWithComments,
+  ThreadCollapseMode,
+} from '@/types/hn';
+import { ArticleReaderView } from './ArticleReaderView';
+import { CommentTree } from './CommentTree';
 
 interface StoryDetailPaneProps {
   story: HNStoryWithComments | null;
@@ -71,6 +70,7 @@ export const StoryDetailPane: React.FC<StoryDetailPaneProps> = ({
   }, [isSearchOpen]);
 
   // Reset search, story text expansion, and scroll position when switching stories
+  // biome-ignore lint/correctness/useExhaustiveDependencies: story?.id intentionally resets detail view state on story change
   useEffect(() => {
     setSearchQuery('');
     setIsSearchOpen(false);
@@ -557,6 +557,8 @@ export const StoryDetailPane: React.FC<StoryDetailPaneProps> = ({
                 compact ? 'mt-2 p-2.5 rounded-xl' : 'mt-3 p-3.5 rounded-2xl'
               }`}
             >
+              {/* biome-ignore lint/a11y/noStaticElementInteractions: delegated click interception for internal HN anchor links */}
+              {/* biome-ignore lint/a11y/useKeyWithClickEvents: native anchor elements handle keyboard activation */}
               <div
                 className={`hn-prose ${compact ? 'hn-prose-compact' : ''} ${
                   compact && !isStoryTextExpanded && story.text.length > 280
@@ -573,6 +575,7 @@ export const StoryDetailPane: React.FC<StoryDetailPaneProps> = ({
                     if (id) onInternalHnLinkClick(id);
                   }
                 }}
+                // biome-ignore lint/security/noDangerouslySetInnerHtml: sanitized via formatCommentHtml (DOMPurify)
                 dangerouslySetInnerHTML={{
                   __html: formatCommentHtml(story.text),
                 }}
@@ -659,6 +662,7 @@ export const StoryDetailPane: React.FC<StoryDetailPaneProps> = ({
 
                 {Array.from({ length: compact ? 12 : 8 }).map((_, i) => (
                   <div
+                    // biome-ignore lint/suspicious/noArrayIndexKey: static loading skeleton placeholders
                     key={`comment-skeleton-${i}`}
                     style={{ animationDelay: `${i * 30}ms` }}
                     className={`liquid-glass liquid-shimmer animate-story-in shrink-0 ${

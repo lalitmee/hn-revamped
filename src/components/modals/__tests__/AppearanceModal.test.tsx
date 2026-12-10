@@ -1,9 +1,9 @@
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import React from 'react';
 import { describe, expect, it, vi } from 'vitest';
-import { fireEvent, render, screen, within } from '@testing-library/react';
 import '@testing-library/jest-dom';
-import { AppearanceModal } from '../AppearanceModal';
 import { DEFAULT_PREFERENCES, THEMES } from '@/lib/themes';
+import { AppearanceModal } from '../AppearanceModal';
 
 describe('mobile appearance controls', () => {
   it('updates feed and discussion density independently without changing text size', () => {

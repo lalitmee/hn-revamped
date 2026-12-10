@@ -1,27 +1,28 @@
 'use client';
 
-import React, {
+import type React from 'react';
+import {
+  useCallback,
   useEffect,
   useLayoutEffect,
-  useState,
   useMemo,
   useRef,
-  useCallback,
+  useState,
 } from 'react';
-import { ReaderArticle } from '@/types/hn';
-import playbackStyles from './ReaderPlayback.module.css';
-import { ReaderVoicePreferences } from './ReaderVoicePreferences';
+import { GlassDropdown } from '@/components/ui/GlassDropdown';
+import { MobileBottomSheet } from '@/components/ui/MobileBottomSheet';
 import {
   loadReaderVoicePreferences,
   saveReaderVoicePreferences,
 } from '@/lib/reader-voice-preferences';
-import { GlassDropdown } from '@/components/ui/GlassDropdown';
-import { MobileBottomSheet } from '@/components/ui/MobileBottomSheet';
 import {
   enabledLocalVoice,
-  TTS_FLAGS,
   type LocalTtsEngine,
+  TTS_FLAGS,
 } from '@/lib/tts-flags';
+import type { ReaderArticle } from '@/types/hn';
+import playbackStyles from './ReaderPlayback.module.css';
+import { ReaderVoicePreferences } from './ReaderVoicePreferences';
 
 interface ArticleReaderViewProps {
   url?: string;
@@ -98,7 +99,9 @@ export function prepareReaderSpeechSegments(
       if (parentBlock) return;
 
       const clone = el.cloneNode(true) as HTMLElement;
-      clone.querySelectorAll('pre, script, style').forEach((n) => n.remove());
+      clone.querySelectorAll('pre, script, style').forEach((n) => {
+        n.remove();
+      });
 
       // Clean out raw long URLs so TTS doesn't spell out https://...
       const spokenText = (clone.textContent || '')
@@ -198,7 +201,9 @@ export const ArticleReaderView: React.FC<ArticleReaderViewProps> = ({
       );
     });
     return () => {
-      animations.forEach((animation) => animation.cancel());
+      animations.forEach((animation) => {
+        animation.cancel();
+      });
     };
   }, [isAudioActive, showPlaybackControls]);
 
@@ -313,9 +318,9 @@ export const ArticleReaderView: React.FC<ArticleReaderViewProps> = ({
   }, []);
 
   const stopLocalWorker = useCallback(() => {
-    requestsRef.current.forEach(({ reject }) =>
-      reject(new Error('Local voice worker closed.'))
-    );
+    requestsRef.current.forEach(({ reject }) => {
+      reject(new Error('Local voice worker closed.'));
+    });
     requestsRef.current.clear();
     prefetchedRef.current = null;
     workerRef.current?.terminate();
@@ -398,9 +403,11 @@ export const ArticleReaderView: React.FC<ArticleReaderViewProps> = ({
       worker.onerror = () => {
         workerErrorRef.current = 'The local voice worker stopped unexpectedly.';
         updateTtsNotice(workerErrorRef.current);
-        requestsRef.current.forEach(({ reject }) =>
-          reject(new Error(workerErrorRef.current!))
-        );
+        requestsRef.current.forEach(({ reject }) => {
+          reject(
+            new Error(workerErrorRef.current ?? 'Local voice worker error')
+          );
+        });
         requestsRef.current.clear();
       };
       worker.postMessage({ type: 'load', id: 0, voice: voiceId });
@@ -565,6 +572,7 @@ export const ArticleReaderView: React.FC<ArticleReaderViewProps> = ({
     [annotatedHtml]
   );
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: re-measure sticky toolbar position when compact density changes
   useEffect(() => {
     if (!ttsSupported || segments.length === 0) return;
     const toolbar = readerToolbarRef.current;
@@ -626,13 +634,7 @@ export const ArticleReaderView: React.FC<ArticleReaderViewProps> = ({
         target.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       }
     }
-  }, [
-    activeSegmentIdx,
-    playbackState,
-    playbackRate,
-    selectedVoiceURI,
-    segments.length,
-  ]);
+  }, [activeSegmentIdx, playbackState, segments.length]);
 
   const speakSegmentAt = useCallback(
     (index: number) => {
@@ -662,6 +664,7 @@ export const ArticleReaderView: React.FC<ArticleReaderViewProps> = ({
       setTtsNotice(null);
 
       const seg = segments[index];
+      if (!seg) return;
       const selectedVoice = selectedVoiceRef.current;
       const localEngine = enabledLocalVoice(selectedVoice);
 
@@ -676,9 +679,11 @@ export const ArticleReaderView: React.FC<ArticleReaderViewProps> = ({
           );
           return;
         }
-        const context =
-          audioContextRef.current ??
-          (audioContextRef.current = new AudioContextConstructor());
+        let context = audioContextRef.current;
+        if (!context) {
+          context = new AudioContextConstructor();
+          audioContextRef.current = context;
+        }
         void context.resume();
         setTtsNotice(
           `Loading ${LOCAL_ENGINE_LABELS[localEngine]} voice${workerReadyRef.current ? '' : ' (first use may download the model)'}…`
@@ -850,7 +855,8 @@ export const ArticleReaderView: React.FC<ArticleReaderViewProps> = ({
     const currIdx = SPEED_OPTIONS.indexOf(
       playbackRate as (typeof SPEED_OPTIONS)[number]
     );
-    handleSelectSpeed(SPEED_OPTIONS[(currIdx + 1) % SPEED_OPTIONS.length]);
+    const nextSpeed = SPEED_OPTIONS[(currIdx + 1) % SPEED_OPTIONS.length];
+    if (nextSpeed !== undefined) handleSelectSpeed(nextSpeed);
   };
 
   const handleSelectVoice = (uri: string) => {
@@ -1356,6 +1362,8 @@ export const ArticleReaderView: React.FC<ArticleReaderViewProps> = ({
           if (!preload && !isAudioActive) setTtsNotice(null);
         }}
       />
+      {/* biome-ignore lint/a11y/noStaticElementInteractions: delegated paragraph click-to-jump while audio reader is active */}
+      {/* biome-ignore lint/a11y/useKeyWithClickEvents: delegated click-to-jump for mouse/touch users; keyboard controls live in the audio toolbar */}
       <div
         ref={articleBodyRef}
         onClick={(e) => {
@@ -1370,6 +1378,7 @@ export const ArticleReaderView: React.FC<ArticleReaderViewProps> = ({
           }
         }}
         className="hn-prose hn-article-body space-y-3.5"
+        // biome-ignore lint/security/noDangerouslySetInnerHtml: sanitized via DOMPurify in reader API
         dangerouslySetInnerHTML={articleHtmlMarkup}
       />
     </article>

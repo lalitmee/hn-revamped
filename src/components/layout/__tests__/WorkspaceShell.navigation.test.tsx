@@ -1,5 +1,3 @@
-import React from 'react';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   act,
   fireEvent,
@@ -7,6 +5,8 @@ import {
   screen,
   waitFor,
 } from '@testing-library/react';
+import type React from 'react';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { WorkspaceShell } from '../WorkspaceShell';
 
 vi.mock('@/lib/hn-api', () => ({
@@ -43,10 +43,18 @@ vi.mock('../AppHeader', () => ({
   }) => (
     <header>
       <span data-testid="feed">{activeFeed}</span>
-      <button onClick={() => onSelectFeed('ask')}>Ask</button>
-      <button onClick={onBackToFeed}>Back to feed</button>
-      <button onClick={onOpenSearch}>Search</button>
-      <button onClick={onOpenAppearance}>Appearance</button>
+      <button type="button" onClick={() => onSelectFeed('ask')}>
+        Ask
+      </button>
+      <button type="button" onClick={onBackToFeed}>
+        Back to feed
+      </button>
+      <button type="button" onClick={onOpenSearch}>
+        Search
+      </button>
+      <button type="button" onClick={onOpenAppearance}>
+        Appearance
+      </button>
     </header>
   ),
 }));
@@ -60,6 +68,7 @@ vi.mock('@/components/feed/StoryFeedPane', () => ({
   }) => (
     <div data-testid="feed-density" data-compact={compact}>
       <button
+        type="button"
         onClick={() =>
           onSelectStory({
             id: 456,
@@ -76,7 +85,10 @@ vi.mock('@/components/feed/StoryFeedPane', () => ({
       >
         Open second story
       </button>
+      {/* biome-ignore lint/a11y/useSemanticElements: test mock mirrors StoryPillRow card structure */}
+      {/* biome-ignore lint/a11y/useKeyWithClickEvents: test mock only exercises click navigation */}
       <article
+        // biome-ignore lint/a11y/noNoninteractiveElementToInteractiveRole: test mock mirrors StoryPillRow card structure
         role="button"
         tabIndex={0}
         onClick={() =>
@@ -94,7 +106,9 @@ vi.mock('@/components/feed/StoryFeedPane', () => ({
         }
       >
         <span>Open story</span>
-        <button onClick={(event) => event.stopPropagation()}>Bookmark</button>
+        <button type="button" onClick={(event) => event.stopPropagation()}>
+          Bookmark
+        </button>
       </article>
     </div>
   ),

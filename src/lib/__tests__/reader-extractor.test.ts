@@ -1,9 +1,9 @@
-import { describe, it, expect } from 'vitest';
+import { describe, expect, it } from 'vitest';
+import { prepareReaderSpeechSegments } from '@/components/detail/ArticleReaderView';
 import {
   detectSpecialUrlFallback,
   extractArticleFromHtml,
 } from '../reader-extractor';
-import { prepareReaderSpeechSegments } from '@/components/detail/ArticleReaderView';
 
 describe('Article Reader View Extractor', () => {
   it('detects YouTube, GitHub repo, and PDF URLs cleanly', () => {

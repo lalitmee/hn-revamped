@@ -7,6 +7,6 @@
   z-index: 1;
 }
 
-.controls[data-motion='collapsing'] [data-playback-item] {
+.controls[data-motion="collapsing"] [data-playback-item] {
   pointer-events: none;
 }

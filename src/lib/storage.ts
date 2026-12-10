@@ -1,4 +1,4 @@
-import { HNStory, ReadHistoryEntry, UserPreferences } from '@/types/hn';
+import type { HNStory, ReadHistoryEntry, UserPreferences } from '@/types/hn';
 import { DEFAULT_PREFERENCES, FONT_FAMILIES } from './themes';
 
 const PREFS_KEY = 'hn_revamped_prefs_v1';

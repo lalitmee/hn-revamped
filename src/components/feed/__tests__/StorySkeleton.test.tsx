@@ -1,11 +1,11 @@
-import React from 'react';
 import { render } from '@testing-library/react';
+import React from 'react';
 import '@testing-library/jest-dom';
 import { describe, expect, it, vi } from 'vitest';
-import { StorySkeleton } from '../StorySkeleton';
-import { StoryPillRow } from '../StoryPillRow';
 import { SearchStoryCard } from '@/components/modals/SearchStoryCard';
-import { HNStory } from '@/types/hn';
+import type { HNStory } from '@/types/hn';
+import { StoryPillRow } from '../StoryPillRow';
+import { StorySkeleton } from '../StorySkeleton';
 
 const story: HNStory = {
   id: 1,
@@ -42,8 +42,8 @@ describe('card skeleton layout parity', () => {
       const rows = container.querySelectorAll<HTMLElement>(
         '[data-story-skeleton]'
       );
-      expect(rows[0].style.getPropertyValue('--shimmer-delay')).toBe('0ms');
-      expect(rows[1].style.getPropertyValue('--shimmer-delay')).toBe('35ms');
+      expect(rows[0]?.style.getPropertyValue('--shimmer-delay')).toBe('0ms');
+      expect(rows[1]?.style.getPropertyValue('--shimmer-delay')).toBe('35ms');
     }
   );
 

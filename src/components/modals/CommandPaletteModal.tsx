@@ -1,12 +1,13 @@
 'use client';
 
-import React, { useState, useEffect, useRef, startTransition } from 'react';
-import { HNStory } from '@/types/hn';
-import { searchHN } from '@/lib/hn-api';
+import type React from 'react';
+import { startTransition, useEffect, useRef, useState } from 'react';
 import { GlassModal } from '@/components/ui/GlassModal';
-import { MobileBottomSheet } from '@/components/ui/MobileBottomSheet';
 import { GlassSegmentedControl } from '@/components/ui/GlassSegmentedControl';
+import { MobileBottomSheet } from '@/components/ui/MobileBottomSheet';
 import { SafeViewTransition } from '@/components/ui/ViewTransitionWrapper';
+import { searchHN } from '@/lib/hn-api';
+import type { HNStory } from '@/types/hn';
 import { SearchStoryCard } from './SearchStoryCard';
 
 interface CommandPaletteModalProps {
@@ -99,6 +100,7 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
           </span>
           <input
             type="text"
+            // biome-ignore lint/a11y/noAutofocus: command palette intentionally focuses search input on open
             autoFocus
             value={query}
             onChange={(e) => setQuery(e.target.value)}
@@ -212,6 +214,7 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
 
               {Array.from({ length: 4 }).map((_, i) => (
                 <SearchStoryCard
+                  // biome-ignore lint/suspicious/noArrayIndexKey: static loading skeleton placeholders
                   key={i}
                   index={i}
                   skeleton

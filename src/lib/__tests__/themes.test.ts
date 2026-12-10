@@ -1,10 +1,10 @@
-import { describe, it, expect } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import {
-  THEMES,
+  DEFAULT_PREFERENCES,
   FONT_FAMILIES,
   getThemeCssVars,
-  DEFAULT_PREFERENCES,
   resolveActiveThemeId,
+  THEMES,
 } from '../themes';
 
 describe('Multi-Source Theme Engine', () => {

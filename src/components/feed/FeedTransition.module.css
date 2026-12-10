@@ -5,7 +5,7 @@
   --enter-x: 48px;
 }
 
-.viewport[data-direction='right'] {
+.viewport[data-direction="right"] {
   --exit-x: 48px;
   --enter-x: -48px;
 }
@@ -92,7 +92,7 @@
 }
 
 .caption::after {
-  content: 'Loading stories…';
+  content: "Loading stories…";
   grid-area: 1 / 1;
   visibility: hidden;
   pointer-events: none;
@@ -131,7 +131,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .viewport,
-  .viewport[data-direction='right'] {
+  .viewport[data-direction="right"] {
     --exit-x: 0px;
     --enter-x: 0px;
   }

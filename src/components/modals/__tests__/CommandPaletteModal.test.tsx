@@ -1,9 +1,9 @@
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import React from 'react';
 import { describe, expect, it, vi } from 'vitest';
-import { fireEvent, render, screen, within } from '@testing-library/react';
 import '@testing-library/jest-dom';
-import { CommandPaletteModal } from '../CommandPaletteModal';
 import { searchHN } from '@/lib/hn-api';
+import { CommandPaletteModal } from '../CommandPaletteModal';
 
 vi.mock('@/lib/hn-api', () => ({ searchHN: vi.fn(async () => []) }));
 

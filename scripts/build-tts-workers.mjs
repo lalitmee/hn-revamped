@@ -1,6 +1,6 @@
-import { build } from 'esbuild';
 import { mkdir, unlink } from 'node:fs/promises';
 import { join } from 'node:path';
+import { build } from 'esbuild';
 
 // Next's new URL(...worker.ts, import.meta.url) emits raw TS assets rather than
 // bundling package imports. Bundle browser workers explicitly before Next runs.

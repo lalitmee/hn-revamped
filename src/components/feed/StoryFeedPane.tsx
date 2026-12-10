@@ -1,17 +1,12 @@
 'use client';
 
-import React, {
-  useState,
-  useEffect,
-  useLayoutEffect,
-  useRef,
-  useMemo,
-} from 'react';
-import { FeedType, HNStory, ReadHistoryEntry } from '@/types/hn';
+import type React from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { getNewCommentsDelta } from '@/lib/storage';
-import { StoryPillRow } from './StoryPillRow';
+import type { FeedType, HNStory, ReadHistoryEntry } from '@/types/hn';
 import { FeedTransition } from './FeedTransition';
 import { SavedEmptyState } from './SavedEmptyState';
+import { StoryPillRow } from './StoryPillRow';
 import { StorySkeleton } from './StorySkeleton';
 
 function FeedShimmers({
@@ -29,6 +24,7 @@ function FeedShimmers({
     >
       {Array.from({ length: compact ? 20 : 12 }).map((_, i) => (
         <StorySkeleton
+          // biome-ignore lint/suspicious/noArrayIndexKey: static loading skeleton placeholders
           key={i}
           compact={compact}
           index={i}
@@ -115,6 +111,7 @@ const FeedContents: React.FC<StoryFeedPaneProps> = ({
   }, [deduplicatedStories.length]);
 
   // Measure the active story card so the shared selection indicator can glide between posts
+  // biome-ignore lint/correctness/useExhaustiveDependencies: stories list changes can shift active card offset
   useLayoutEffect(() => {
     const updateIndicator = () => {
       const container = containerRef.current;
@@ -156,6 +153,7 @@ const FeedContents: React.FC<StoryFeedPaneProps> = ({
   }, [selectedStoryId, stories]);
 
   // Automatically center the selected story in the middle of the feed viewport
+  // biome-ignore lint/correctness/useExhaustiveDependencies: re-center when newly loaded stories change layout
   useEffect(() => {
     if (!selectedStoryId || !containerRef.current) return;
 
@@ -292,6 +290,7 @@ const FeedContents: React.FC<StoryFeedPaneProps> = ({
         >
           {Array.from({ length: compact ? 4 : 3 }).map((_, i) => (
             <StorySkeleton
+              // biome-ignore lint/suspicious/noArrayIndexKey: static loading skeleton placeholders
               key={`more-skeleton-${i}`}
               compact={compact}
               index={i}

@@ -1,9 +1,9 @@
-import React from 'react';
-import { describe, expect, it, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
+import React from 'react';
+import { expect, it, vi } from 'vitest';
 import '@testing-library/jest-dom';
-import { StoryDetailPane } from '../StoryDetailPane';
 import type { HNStoryWithComments } from '@/types/hn';
+import { StoryDetailPane } from '../StoryDetailPane';
 
 const story: HNStoryWithComments = {
   id: 1,

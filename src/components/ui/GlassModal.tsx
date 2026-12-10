@@ -1,6 +1,7 @@
 'use client';
 
-import React, { useEffect } from 'react';
+import type React from 'react';
+import { useEffect } from 'react';
 
 interface GlassModalProps {
   isOpen: boolean;
@@ -39,12 +40,15 @@ export const GlassModal: React.FC<GlassModalProps> = ({
   if (!isOpen) return null;
 
   return (
+    // biome-ignore lint/a11y/noStaticElementInteractions: backdrop click dismisses modal; Escape key is handled on window
+    // biome-ignore lint/a11y/useKeyWithClickEvents: Escape key dismissal is bound globally on window
     <div
       onClick={onClose}
       className={`animate-glass-backdrop fixed inset-0 z-50 flex justify-center ${
         topAligned ? 'items-start pt-16 sm:pt-20' : 'items-center'
       } ${mobileFullscreen ? 'max-sm:!p-0 max-sm:!pt-0' : ''} bg-black/30 backdrop-blur-md p-4`}
     >
+      {/* biome-ignore lint/a11y/useKeyWithClickEvents: stopPropagation only prevents backdrop click-through */}
       <div
         role="dialog"
         aria-modal="true"

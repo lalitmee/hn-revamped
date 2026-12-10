@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useRef, useState, useEffect, useCallback } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 
 export interface SegmentedItem<T extends string> {
   id: T;
@@ -44,6 +44,7 @@ export function GlassSegmentedControl<T extends string>({
     }
   }, [value]);
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: re-measure indicator when segmented items change
   useEffect(() => {
     updateIndicator();
   }, [updateIndicator, items]);

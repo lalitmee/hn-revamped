@@ -1,14 +1,19 @@
 'use client';
 
-import React, { useRef, useState } from 'react';
+import type React from 'react';
+import { useRef, useState } from 'react';
 import {
   GlassDropdown,
-  GlassDropdownOption,
+  type GlassDropdownOption,
 } from '@/components/ui/GlassDropdown';
 import { MobileBottomSheet } from '@/components/ui/MobileBottomSheet';
 
 export type TimeTravelPreset =
-  'live' | 'yesterday' | 'last-week' | 'last-month' | 'one-year-ago';
+  | 'live'
+  | 'yesterday'
+  | 'last-week'
+  | 'last-month'
+  | 'one-year-ago';
 
 interface TimeTravelPopoverProps {
   activePreset: TimeTravelPreset;

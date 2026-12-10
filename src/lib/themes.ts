@@ -1,8 +1,8 @@
-import {
+import type {
+  FontFamilyId,
   ThemeDefinition,
   ThemeId,
   UserPreferences,
-  FontFamilyId,
 } from '@/types/hn';
 
 export const THEMES: Record<ThemeId, ThemeDefinition> = {

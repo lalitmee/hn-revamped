@@ -20,6 +20,7 @@
 ### Task 1: Project Scaffolding, TypeScript Types & Multi-Source Theme Engine
 
 **Files:**
+
 - Create: `package.json`
 - Create: `tsconfig.json`
 - Create: `next.config.ts`
@@ -30,6 +31,7 @@
 - Create: `src/lib/__tests__/themes.test.ts`
 
 **Interfaces:**
+
 - Produces:
   - `FeedType`, `LayoutMode`, `DetailTab`, `FontFamilyId`, `ThemeId`, `ThemeDefinition`, `HNStory`, `HNComment`, `ReaderArticle`, `ReadHistoryEntry`, `UserPreferences` in `src/types/hn.ts`
   - `THEMES: Record<ThemeId, ThemeDefinition>`, `DEFAULT_PREFERENCES: UserPreferences`, `getThemeCssVars(themeId: ThemeId): Record<string, string>` in `src/lib/themes.ts`
@@ -119,7 +121,7 @@ Create `postcss.config.mjs`:
 ```javascript
 const config = {
   plugins: {
-    "@tailwindcss/postcss": {},
+    '@tailwindcss/postcss': {},
   },
 };
 
@@ -201,7 +203,14 @@ Expected: FAIL with module `../themes` not found.
 Create `src/types/hn.ts`:
 
 ```typescript
-export type FeedType = 'top' | 'new' | 'best' | 'ask' | 'show' | 'jobs' | 'saved';
+export type FeedType =
+  | 'top'
+  | 'new'
+  | 'best'
+  | 'ask'
+  | 'show'
+  | 'jobs'
+  | 'saved';
 
 export type LayoutMode = 'split' | 'zen';
 
@@ -247,7 +256,14 @@ export interface ThemeDefinition {
   colors: ThemeColors;
 }
 
-export type StoryBadgeType = 'show' | 'ask' | 'launch' | 'pdf' | 'video' | 'github' | 'audio';
+export type StoryBadgeType =
+  | 'show'
+  | 'ask'
+  | 'launch'
+  | 'pdf'
+  | 'video'
+  | 'github'
+  | 'audio';
 
 export interface StoryBadge {
   type: StoryBadgeType;
@@ -322,7 +338,12 @@ export interface UserPreferences {
 Create `src/lib/themes.ts`:
 
 ```typescript
-import { ThemeDefinition, ThemeId, UserPreferences, FontFamilyId } from '@/types/hn';
+import {
+  ThemeDefinition,
+  ThemeId,
+  UserPreferences,
+  FontFamilyId,
+} from '@/types/hn';
 
 export const THEMES: Record<ThemeId, ThemeDefinition> = {
   'warm-paper': {
@@ -547,10 +568,14 @@ export const THEMES: Record<ThemeId, ThemeDefinition> = {
   },
 };
 
-export const FONT_FAMILIES: Record<FontFamilyId, { label: string; cssValue: string }> = {
+export const FONT_FAMILIES: Record<
+  FontFamilyId,
+  { label: string; cssValue: string }
+> = {
   sans: {
     label: 'Editorial Sans',
-    cssValue: "'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif",
+    cssValue:
+      "'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif",
   },
   serif: {
     label: 'Literary Serif',
@@ -606,11 +631,13 @@ Expected: PASS (3 passed).
 ### Task 2: Unified Hacker News API Client, Smart Tag Detection & HTML Sanitizer
 
 **Files:**
+
 - Create: `src/lib/hn-api.ts`
 - Create: `src/lib/html-sanitizer.ts`
 - Create: `src/lib/__tests__/hn-api.test.ts`
 
 **Interfaces:**
+
 - Consumes: `HNStory`, `HNComment`, `HNStoryWithComments`, `FeedType`, `StoryBadge` from `src/types/hn.ts`
 - Produces:
   - `extractDomain(url?: string): string | undefined`
@@ -636,7 +663,9 @@ import { formatCommentHtml } from '../html-sanitizer';
 
 describe('HN API Utilities & Sanitizer', () => {
   it('extracts clean domain names without www.', () => {
-    expect(extractDomain('https://www.github.com/zed-industries/zed')).toBe('github.com');
+    expect(extractDomain('https://www.github.com/zed-industries/zed')).toBe(
+      'github.com'
+    );
     expect(extractDomain('https://sqlite.org/faster.html')).toBe('sqlite.org');
     expect(extractDomain(undefined)).toBeUndefined();
   });
@@ -711,28 +740,51 @@ export function formatCommentHtml(rawHtml: string): string {
   if (!rawHtml) return '';
 
   const clean = DOMPurify.sanitize(rawHtml, {
-    ALLOWED_TAGS: ['p', 'a', 'i', 'em', 'b', 'strong', 'pre', 'code', 'ul', 'ol', 'li', 'blockquote', 'br'],
+    ALLOWED_TAGS: [
+      'p',
+      'a',
+      'i',
+      'em',
+      'b',
+      'strong',
+      'pre',
+      'code',
+      'ul',
+      'ol',
+      'li',
+      'blockquote',
+      'br',
+    ],
     ALLOWED_ATTR: ['href', 'rel', 'target'],
   });
 
-  return clean.replace(/<a\s+([^>]*?)href="([^"]+)"([^>]*)>(.*?)<\/a>/gi, (_match, pre, href, post, innerText) => {
-    const decodedHref = href.replace(/&amp;/g, '&');
-    const hnMatch = decodedHref.match(HN_ITEM_REGEX);
+  return clean.replace(
+    /<a\s+([^>]*?)href="([^"]+)"([^>]*)>(.*?)<\/a>/gi,
+    (_match, pre, href, post, innerText) => {
+      const decodedHref = href.replace(/&amp;/g, '&');
+      const hnMatch = decodedHref.match(HN_ITEM_REGEX);
 
-    if (hnMatch) {
-      const itemId = hnMatch[1];
-      return `<a href="?story=${itemId}" data-hn-item-id="${itemId}" class="hn-internal-link"><span class="material-symbols-rounded hn-link-icon">forum</span>HN #${itemId}</a>`;
+      if (hnMatch) {
+        const itemId = hnMatch[1];
+        return `<a href="?story=${itemId}" data-hn-item-id="${itemId}" class="hn-internal-link"><span class="material-symbols-rounded hn-link-icon">forum</span>HN #${itemId}</a>`;
+      }
+
+      return `<a ${pre}href="${decodedHref}" target="_blank" rel="noopener noreferrer" class="hn-external-link"${post}>${innerText}<span class="material-symbols-rounded hn-link-icon">north_east</span></a>`;
     }
-
-    return `<a ${pre}href="${decodedHref}" target="_blank" rel="noopener noreferrer" class="hn-external-link"${post}>${innerText}<span class="material-symbols-rounded hn-link-icon">north_east</span></a>`;
-  });
+  );
 }
 ```
 
 Create `src/lib/hn-api.ts`:
 
 ```typescript
-import { FeedType, HNComment, HNStory, HNStoryWithComments, StoryBadge } from '@/types/hn';
+import {
+  FeedType,
+  HNComment,
+  HNStory,
+  HNStoryWithComments,
+  StoryBadge,
+} from '@/types/hn';
 
 const FIREBASE_BASE = 'https://hacker-news.firebaseio.com/v0';
 const ALGOLIA_BASE = 'https://hn.algolia.com/api/v1';
@@ -765,7 +817,10 @@ export function parseTitleAndBadges(
     title = title.replace(/^Launch HN:\s*/i, '');
   }
 
-  if (/\s*[\[\(]pdf[\]\)]\s*$/i.test(title) || (url && /\.pdf($|\?)/i.test(url))) {
+  if (
+    /\s*[\[\(]pdf[\]\)]\s*$/i.test(title) ||
+    (url && /\.pdf($|\?)/i.test(url))
+  ) {
     badges.push({ type: 'pdf', label: 'PDF', icon: 'picture_as_pdf' });
     title = title.replace(/\s*[\[\(]pdf[\]\)]\s*$/i, '');
   }
@@ -795,15 +850,23 @@ export interface AlgoliaRawNode {
   children?: AlgoliaRawNode[];
 }
 
-export function normalizeAlgoliaCommentTree(nodes: AlgoliaRawNode[] = []): HNComment[] {
+export function normalizeAlgoliaCommentTree(
+  nodes: AlgoliaRawNode[] = []
+): HNComment[] {
   const result: HNComment[] = [];
 
   for (const node of nodes) {
-    if (!node || (!node.text && (!node.children || node.children.length === 0))) {
+    if (
+      !node ||
+      (!node.text && (!node.children || node.children.length === 0))
+    ) {
       continue;
     }
     const children = normalizeAlgoliaCommentTree(node.children || []);
-    const totalDescendants = children.reduce((acc, child) => acc + 1 + child.totalDescendants, 0);
+    const totalDescendants = children.reduce(
+      (acc, child) => acc + 1 + child.totalDescendants,
+      0
+    );
 
     result.push({
       id: node.id,
@@ -850,7 +913,12 @@ export async function fetchStoryItem(id: number): Promise<HNStory | null> {
       time: item.time ?? Math.floor(Date.now() / 1000),
       commentsCount: item.descendants ?? 0,
       badges,
-      type: item.type === 'job' ? 'job' : item.title.startsWith('Ask HN:') ? 'ask' : 'story',
+      type:
+        item.type === 'job'
+          ? 'job'
+          : item.title.startsWith('Ask HN:')
+            ? 'ask'
+            : 'story',
     };
   } catch {
     return null;
@@ -873,11 +941,16 @@ export async function fetchFeedStories(
   return stories.filter((s): s is HNStory => s !== null);
 }
 
-export async function fetchStoryWithComments(storyId: number): Promise<HNStoryWithComments> {
+export async function fetchStoryWithComments(
+  storyId: number
+): Promise<HNStoryWithComments> {
   const res = await fetch(`${ALGOLIA_BASE}/items/${storyId}`);
   if (res.ok) {
     const data = await res.json();
-    const { cleanTitle, badges } = parseTitleAndBadges(data.title || '', data.url);
+    const { cleanTitle, badges } = parseTitleAndBadges(
+      data.title || '',
+      data.url
+    );
     const comments = normalizeAlgoliaCommentTree(data.children || []);
     return {
       id: data.id,
@@ -889,7 +962,10 @@ export async function fetchStoryWithComments(storyId: number): Promise<HNStoryWi
       points: data.points ?? 0,
       user: data.author || 'anonymous',
       time: data.created_at_i || Math.floor(Date.now() / 1000),
-      commentsCount: comments.reduce((acc, c) => acc + 1 + c.totalDescendants, 0),
+      commentsCount: comments.reduce(
+        (acc, c) => acc + 1 + c.totalDescendants,
+        0
+      ),
       badges,
       type: data.type === 'job' ? 'job' : 'story',
       comments,
@@ -980,10 +1056,12 @@ Expected: PASS (4 passed).
 ### Task 3: Local-First Storage Service (Read History, Delta Comment Badges, Bookmarks & Muted Filters)
 
 **Files:**
+
 - Create: `src/lib/storage.ts`
 - Create: `src/lib/__tests__/storage.test.ts`
 
 **Interfaces:**
+
 - Consumes: `HNStory`, `ReadHistoryEntry`, `UserPreferences` from `src/types/hn.ts`, `DEFAULT_PREFERENCES` from `src/lib/themes.ts`
 - Produces:
   - `loadPreferences(): UserPreferences`
@@ -1033,7 +1111,11 @@ describe('Local Storage & Filtering Service', () => {
 
   it('persists and loads user preferences', () => {
     expect(loadPreferences().themeId).toBe('obsidian-slate');
-    savePreferences({ ...DEFAULT_PREFERENCES, themeId: 'kindle-sepia', fontSize: 18 });
+    savePreferences({
+      ...DEFAULT_PREFERENCES,
+      themeId: 'kindle-sepia',
+      fontSize: 18,
+    });
     expect(loadPreferences().themeId).toBe('kindle-sepia');
     expect(loadPreferences().fontSize).toBe(18);
   });
@@ -1177,7 +1259,9 @@ export function toggleBookmarkStory(story: HNStory): {
 } {
   const current = loadBookmarks();
   const exists = current.some((b) => b.id === story.id);
-  const next = exists ? current.filter((b) => b.id !== story.id) : [story, ...current];
+  const next = exists
+    ? current.filter((b) => b.id !== story.id)
+    : [story, ...current];
 
   if (typeof window !== 'undefined') {
     try {
@@ -1194,14 +1278,21 @@ export function filterStories(
   prefs: UserPreferences,
   history: Record<number, ReadHistoryEntry>
 ): HNStory[] {
-  const keywords = prefs.mutedKeywords.map((k) => k.toLowerCase().trim()).filter(Boolean);
-  const domains = prefs.mutedDomains.map((d) => d.toLowerCase().trim()).filter(Boolean);
+  const keywords = prefs.mutedKeywords
+    .map((k) => k.toLowerCase().trim())
+    .filter(Boolean);
+  const domains = prefs.mutedDomains
+    .map((d) => d.toLowerCase().trim())
+    .filter(Boolean);
 
   return stories.filter((story) => {
     if (prefs.hideReadStories && history[story.id]) {
       return false;
     }
-    if (story.domain && domains.some((d) => story.domain!.toLowerCase().includes(d))) {
+    if (
+      story.domain &&
+      domains.some((d) => story.domain!.toLowerCase().includes(d))
+    ) {
       return false;
     }
     const lowerTitle = story.title.toLowerCase();
@@ -1223,11 +1314,13 @@ Expected: PASS (4 passed).
 ### Task 4: Server-Side Article Reader View Extractor (`/api/reader`)
 
 **Files:**
+
 - Create: `src/lib/reader-extractor.ts`
 - Create: `src/app/api/reader/route.ts`
 - Create: `src/lib/__tests__/reader-extractor.test.ts`
 
 **Interfaces:**
+
 - Consumes: `ReaderArticle` from `src/types/hn.ts`
 - Produces:
   - `detectSpecialUrlFallback(url: string): Partial<ReaderArticle> | null`
@@ -1240,15 +1333,22 @@ Create `src/lib/__tests__/reader-extractor.test.ts`:
 
 ```typescript
 import { describe, it, expect } from 'vitest';
-import { detectSpecialUrlFallback, extractArticleFromHtml } from '../reader-extractor';
+import {
+  detectSpecialUrlFallback,
+  extractArticleFromHtml,
+} from '../reader-extractor';
 
 describe('Article Reader View Extractor', () => {
   it('detects YouTube, GitHub repo, and PDF URLs cleanly', () => {
-    const yt = detectSpecialUrlFallback('https://www.youtube.com/watch?v=dQw4w9WgXcQ');
+    const yt = detectSpecialUrlFallback(
+      'https://www.youtube.com/watch?v=dQw4w9WgXcQ'
+    );
     expect(yt?.fallbackType).toBe('youtube');
     expect(yt?.youtubeVideoId).toBe('dQw4w9WgXcQ');
 
-    const gh = detectSpecialUrlFallback('https://github.com/zed-industries/zed');
+    const gh = detectSpecialUrlFallback(
+      'https://github.com/zed-industries/zed'
+    );
     expect(gh?.fallbackType).toBe('github');
     expect(gh?.githubRepo).toEqual({ owner: 'zed-industries', repo: 'zed' });
 
@@ -1272,7 +1372,10 @@ describe('Article Reader View Extractor', () => {
         </body>
       </html>
     `;
-    const article = extractArticleFromHtml(sampleHtml, 'https://sqlite.org/fast.html');
+    const article = extractArticleFromHtml(
+      sampleHtml,
+      'https://sqlite.org/fast.html'
+    );
     expect(article.title).toContain('Why SQLite is Fast');
     expect(article.contentHtml).toContain('without network roundtrips');
     expect(article.contentHtml).not.toContain('<script>');
@@ -1296,7 +1399,9 @@ import { parseHTML } from 'linkedom';
 import DOMPurify from 'isomorphic-dompurify';
 import { ReaderArticle } from '@/types/hn';
 
-export function detectSpecialUrlFallback(url: string): Partial<ReaderArticle> | null {
+export function detectSpecialUrlFallback(
+  url: string
+): Partial<ReaderArticle> | null {
   try {
     const parsed = new URL(url);
 
@@ -1311,7 +1416,10 @@ export function detectSpecialUrlFallback(url: string): Partial<ReaderArticle> | 
       };
     }
 
-    if (parsed.hostname.includes('youtube.com') || parsed.hostname === 'youtu.be') {
+    if (
+      parsed.hostname.includes('youtube.com') ||
+      parsed.hostname === 'youtu.be'
+    ) {
       const videoId =
         parsed.hostname === 'youtu.be'
           ? parsed.pathname.slice(1)
@@ -1349,7 +1457,10 @@ export function detectSpecialUrlFallback(url: string): Partial<ReaderArticle> | 
   return null;
 }
 
-export function extractArticleFromHtml(rawHtml: string, url: string): ReaderArticle {
+export function extractArticleFromHtml(
+  rawHtml: string,
+  url: string
+): ReaderArticle {
   const { document } = parseHTML(rawHtml);
 
   // Resolve relative links and images
@@ -1391,14 +1502,43 @@ export function extractArticleFromHtml(rawHtml: string, url: string): ReaderArti
 
   const sanitizedHtml = DOMPurify.sanitize(parsed.content, {
     ALLOWED_TAGS: [
-      'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p', 'a', 'ul', 'ol', 'li',
-      'blockquote', 'pre', 'code', 'img', 'figure', 'figcaption',
-      'strong', 'em', 'b', 'i', 'table', 'thead', 'tbody', 'tr', 'th', 'td', 'hr', 'br'
+      'h1',
+      'h2',
+      'h3',
+      'h4',
+      'h5',
+      'h6',
+      'p',
+      'a',
+      'ul',
+      'ol',
+      'li',
+      'blockquote',
+      'pre',
+      'code',
+      'img',
+      'figure',
+      'figcaption',
+      'strong',
+      'em',
+      'b',
+      'i',
+      'table',
+      'thead',
+      'tbody',
+      'tr',
+      'th',
+      'td',
+      'hr',
+      'br',
     ],
     ALLOWED_ATTR: ['href', 'src', 'alt', 'title', 'target', 'rel'],
   });
 
-  const wordCount = (parsed.textContent || '').trim().split(/\s+/).filter(Boolean).length;
+  const wordCount = (parsed.textContent || '')
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean).length;
   const readingTimeMinutes = Math.max(1, Math.ceil(wordCount / 220));
 
   return {
@@ -1418,12 +1558,16 @@ Create `src/app/api/reader/route.ts`:
 
 ```typescript
 import { NextRequest, NextResponse } from 'next/server';
-import { detectSpecialUrlFallback, extractArticleFromHtml } from '@/lib/reader-extractor';
+import {
+  detectSpecialUrlFallback,
+  extractArticleFromHtml,
+} from '@/lib/reader-extractor';
 
 function isSafePublicUrl(rawUrl: string): boolean {
   try {
     const parsed = new URL(rawUrl);
-    if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') return false;
+    if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:')
+      return false;
     const host = parsed.hostname.toLowerCase();
     if (
       host === 'localhost' ||
@@ -1444,7 +1588,10 @@ function isSafePublicUrl(rawUrl: string): boolean {
 export async function GET(request: NextRequest) {
   const targetUrl = request.nextUrl.searchParams.get('url');
   if (!targetUrl || !isSafePublicUrl(targetUrl)) {
-    return NextResponse.json({ error: 'Invalid or unsupported URL' }, { status: 400 });
+    return NextResponse.json(
+      { error: 'Invalid or unsupported URL' },
+      { status: 400 }
+    );
   }
 
   const special = detectSpecialUrlFallback(targetUrl);
@@ -1503,12 +1650,14 @@ Expected: PASS (2 passed).
 ### Task 5: Global Styles, Semantic Link CSS, Material Symbols & Structured Story Pill Row
 
 **Files:**
+
 - Create: `src/app/globals.css`
 - Create: `src/components/feed/StoryPillRow.tsx`
 - Create: `src/components/feed/StoryFeedPane.tsx`
 - Create: `src/components/feed/__tests__/StoryPillRow.test.tsx`
 
 **Interfaces:**
+
 - Consumes: `HNStory`, `StoryBadge` from `src/types/hn.ts`
 - Produces:
   - `StoryPillRow({ story, isSelected, isRead, newCommentsDelta, isBookmarked, onSelect, onToggleBookmark })`
@@ -1561,14 +1710,18 @@ describe('StoryPillRow Component', () => {
     expect(screen.getByText('428')).toBeInTheDocument();
     expect(screen.getByText('Show HN')).toBeInTheDocument();
     expect(
-      screen.getByText('Zed 1.0 – High-performance multiplayer code editor in Rust')
+      screen.getByText(
+        'Zed 1.0 – High-performance multiplayer code editor in Rust'
+      )
     ).toBeInTheDocument();
     expect(screen.getByText('zed.dev')).toBeInTheDocument();
     expect(screen.getByText('+18 new')).toBeInTheDocument();
     expect(screen.getByText('214')).toBeInTheDocument();
 
     fireEvent.click(
-      screen.getByText('Zed 1.0 – High-performance multiplayer code editor in Rust')
+      screen.getByText(
+        'Zed 1.0 – High-performance multiplayer code editor in Rust'
+      )
     );
     expect(onSelect).toHaveBeenCalledWith(mockStory);
   });
@@ -1588,18 +1741,19 @@ Create `src/app/globals.css`:
 @import "tailwindcss";
 
 :root {
-  --bg-canvas: #0C0C0E;
-  --bg-surface-1: #16171B;
+  --bg-canvas: #0c0c0e;
+  --bg-surface-1: #16171b;
   --bg-surface-2: #202228;
-  --bg-surface-active: #261C16;
-  --text-primary: #F3F4F6;
-  --text-secondary: #D1D5DB;
-  --text-muted: #9CA3AF;
-  --accent: #FB923C;
-  --link-unvisited: #60A5FA;
-  --link-visited: #A78BFA;
+  --bg-surface-active: #261c16;
+  --text-primary: #f3f4f6;
+  --text-secondary: #d1d5db;
+  --text-muted: #9ca3af;
+  --accent: #fb923c;
+  --link-unvisited: #60a5fa;
+  --link-visited: #a78bfa;
   --border-subtle: #262932;
-  --reader-font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+  --reader-font-family:
+    "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
   --reader-font-size: 16px;
   --reader-line-height: 1.65;
   --reader-line-width: 65ch;
@@ -1615,7 +1769,7 @@ body {
 }
 
 .material-symbols-rounded {
-  font-family: 'Material Symbols Rounded';
+  font-family: "Material Symbols Rounded";
   font-weight: normal;
   font-style: normal;
   font-size: 20px;
@@ -1628,12 +1782,20 @@ body {
   white-space: nowrap;
   word-wrap: normal;
   direction: ltr;
-  font-variation-settings: 'FILL' 0, 'wght' 450, 'GRAD' 0, 'opsz' 20;
+  font-variation-settings:
+    "FILL" 0,
+    "wght" 450,
+    "GRAD" 0,
+    "opsz" 20;
   user-select: none;
 }
 
 .material-symbols-rounded.filled {
-  font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 20;
+  font-variation-settings:
+    "FILL" 1,
+    "wght" 500,
+    "GRAD" 0,
+    "opsz" 20;
 }
 
 /* Thoughtful Semantic Link Rules for Comments & Article Reader */
@@ -1657,17 +1819,27 @@ body {
 .hn-article-body a {
   color: var(--link-unvisited);
   text-decoration: underline;
-  text-decoration-color: color-mix(in srgb, var(--link-unvisited) 40%, transparent);
+  text-decoration-color: color-mix(
+    in srgb,
+    var(--link-unvisited) 40%,
+    transparent
+  );
   text-underline-offset: 3px;
   font-weight: 500;
-  transition: color 0.15s ease, text-decoration-color 0.15s ease;
+  transition:
+    color 0.15s ease,
+    text-decoration-color 0.15s ease;
   word-break: break-word;
 }
 
 .hn-prose a.hn-external-link:visited,
 .hn-article-body a:visited {
   color: var(--link-visited);
-  text-decoration-color: color-mix(in srgb, var(--link-visited) 40%, transparent);
+  text-decoration-color: color-mix(
+    in srgb,
+    var(--link-visited) 40%,
+    transparent
+  );
 }
 
 .hn-prose a.hn-external-link:hover,
@@ -1701,14 +1873,14 @@ body {
   border-radius: 10px;
   padding: 12px 16px;
   overflow-x: auto;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: "JetBrains Mono", monospace;
   font-size: 0.88em;
   margin: 0.9em 0;
 }
 
 .hn-prose code,
 .hn-article-body code {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: "JetBrains Mono", monospace;
   background-color: var(--bg-surface-2);
   padding: 2px 5px;
   border-radius: 5px;
@@ -1779,7 +1951,9 @@ export const StoryPillRow: React.FC<StoryPillRowProps> = ({
         }
       }}
       style={{
-        backgroundColor: isSelected ? 'var(--bg-surface-active)' : 'var(--bg-surface-1)',
+        backgroundColor: isSelected
+          ? 'var(--bg-surface-active)'
+          : 'var(--bg-surface-1)',
         borderColor: isSelected ? 'var(--accent)' : 'var(--border-subtle)',
         opacity: isRead && !isSelected ? 0.68 : 1,
       }}
@@ -1815,12 +1989,15 @@ export const StoryPillRow: React.FC<StoryPillRowProps> = ({
             <span
               key={badge.type}
               style={{
-                backgroundColor: 'color-mix(in srgb, var(--link-unvisited) 15%, transparent)',
+                backgroundColor:
+                  'color-mix(in srgb, var(--link-unvisited) 15%, transparent)',
                 color: 'var(--link-unvisited)',
               }}
               className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold tracking-wide uppercase"
             >
-              <span className="material-symbols-rounded text-[13px]">{badge.icon}</span>
+              <span className="material-symbols-rounded text-[13px]">
+                {badge.icon}
+              </span>
               {badge.label}
             </span>
           ))}
@@ -1854,13 +2031,18 @@ export const StoryPillRow: React.FC<StoryPillRowProps> = ({
         >
           <span className="inline-flex items-center gap-1">
             <span className="material-symbols-rounded text-[14px]">person</span>
-            <strong style={{ color: 'var(--text-secondary)' }} className="font-medium">
+            <strong
+              style={{ color: 'var(--text-secondary)' }}
+              className="font-medium"
+            >
               {story.user}
             </strong>
           </span>
 
           <span className="inline-flex items-center gap-1">
-            <span className="material-symbols-rounded text-[14px]">schedule</span>
+            <span className="material-symbols-rounded text-[14px]">
+              schedule
+            </span>
             {formatRelativeTime(story.time)}
           </span>
 
@@ -1878,10 +2060,14 @@ export const StoryPillRow: React.FC<StoryPillRowProps> = ({
           type="button"
           aria-label={isBookmarked ? 'Remove bookmark' : 'Bookmark story'}
           onClick={(e) => onToggleBookmark(story, e)}
-          style={{ color: isBookmarked ? 'var(--accent)' : 'var(--text-muted)' }}
+          style={{
+            color: isBookmarked ? 'var(--accent)' : 'var(--text-muted)',
+          }}
           className="p-2 rounded-xl hover:bg-white/5 transition-colors"
         >
-          <span className={`material-symbols-rounded ${isBookmarked ? 'filled' : ''}`}>
+          <span
+            className={`material-symbols-rounded ${isBookmarked ? 'filled' : ''}`}
+          >
             bookmark
           </span>
         </button>
@@ -1946,7 +2132,10 @@ export const StoryFeedPane: React.FC<StoryFeedPaneProps> = ({
         {Array.from({ length: 8 }).map((_, i) => (
           <div
             key={i}
-            style={{ backgroundColor: 'var(--bg-surface-1)', borderColor: 'var(--border-subtle)' }}
+            style={{
+              backgroundColor: 'var(--bg-surface-1)',
+              borderColor: 'var(--border-subtle)',
+            }}
             className="h-24 rounded-2xl border animate-pulse"
           />
         ))}
@@ -1961,7 +2150,9 @@ export const StoryFeedPane: React.FC<StoryFeedPaneProps> = ({
         className="flex flex-col items-center justify-center py-20 px-6 text-center gap-2"
       >
         <span className="material-symbols-rounded text-[40px]">inbox</span>
-        <p className="text-base font-medium">No stories match your current view or filters.</p>
+        <p className="text-base font-medium">
+          No stories match your current view or filters.
+        </p>
       </div>
     );
   }
@@ -1975,7 +2166,11 @@ export const StoryFeedPane: React.FC<StoryFeedPaneProps> = ({
           index={idx + 1}
           isSelected={selectedStoryId === story.id}
           isRead={Boolean(readHistory[story.id])}
-          newCommentsDelta={getNewCommentsDelta(story.id, story.commentsCount, readHistory)}
+          newCommentsDelta={getNewCommentsDelta(
+            story.id,
+            story.commentsCount,
+            readHistory
+          )}
           isBookmarked={bookmarkedIds.has(story.id)}
           onSelect={onSelectStory}
           onToggleBookmark={onToggleBookmark}
@@ -2013,6 +2208,7 @@ Expected: PASS (1 passed).
 ### Task 6: Color-Coded Comment Tree, One-Click Bar Collapse & Detail Reader Pane
 
 **Files:**
+
 - Create: `src/components/detail/CommentNode.tsx`
 - Create: `src/components/detail/CommentTree.tsx`
 - Create: `src/components/detail/ArticleReaderView.tsx`
@@ -2020,6 +2216,7 @@ Expected: PASS (1 passed).
 - Create: `src/components/detail/__tests__/CommentTree.test.tsx`
 
 **Interfaces:**
+
 - Consumes: `HNComment`, `HNStoryWithComments`, `ReaderArticle`, `DetailTab` from `src/types/hn.ts`, `formatCommentHtml` from `src/lib/html-sanitizer.ts`
 - Produces:
   - `CommentNode` with 6-level cycling color guide bars (`#F97316`, `#3B82F6`, `#10B981`, `#8B5CF6`, `#F59E0B`, `#06B6D4`) and 1-click vertical bar collapse
@@ -2069,10 +2266,14 @@ describe('CommentTree & Color-Coded Collapse', () => {
     expect(screen.getByText(/We cache per-monitor DPI/)).toBeInTheDocument();
 
     // Click "Collapse Replies" button to view root comments only
-    const collapseRepliesBtn = screen.getByRole('button', { name: /Collapse Replies/i });
+    const collapseRepliesBtn = screen.getByRole('button', {
+      name: /Collapse Replies/i,
+    });
     fireEvent.click(collapseRepliesBtn);
 
-    expect(screen.queryByText(/We cache per-monitor DPI/)).not.toBeInTheDocument();
+    expect(
+      screen.queryByText(/We cache per-monitor DPI/)
+    ).not.toBeInTheDocument();
     expect(screen.getByText(/How does glyph caching work/)).toBeInTheDocument();
   });
 });
@@ -2147,14 +2348,19 @@ export const CommentNode: React.FC<CommentNodeProps> = ({
         className="my-2 py-2 px-3.5 rounded-r-xl flex items-center justify-between gap-3 cursor-pointer hover:brightness-110 transition text-[13px]"
       >
         <div className="truncate">
-          <strong style={{ color: 'var(--text-secondary)' }}>{comment.user}</strong>
+          <strong style={{ color: 'var(--text-secondary)' }}>
+            {comment.user}
+          </strong>
           <span className="mx-1.5">•</span>
           <span>{formatRelativeTime(comment.time)}</span>
-          <span className="mx-2 opacity-75 italic">&ldquo;{plainSnippet}...&rdquo;</span>
+          <span className="mx-2 opacity-75 italic">
+            &ldquo;{plainSnippet}...&rdquo;
+          </span>
         </div>
         <span
           style={{
-            backgroundColor: 'color-mix(in srgb, var(--accent) 16%, transparent)',
+            backgroundColor:
+              'color-mix(in srgb, var(--accent) 16%, transparent)',
             color: 'var(--accent)',
           }}
           className="px-2.5 py-0.5 rounded-full text-[11px] font-bold shrink-0"
@@ -2194,7 +2400,8 @@ export const CommentNode: React.FC<CommentNodeProps> = ({
             {isOP && (
               <span
                 style={{
-                  backgroundColor: 'color-mix(in srgb, var(--accent) 20%, transparent)',
+                  backgroundColor:
+                    'color-mix(in srgb, var(--accent) 20%, transparent)',
                   color: 'var(--accent)',
                 }}
                 className="px-1.5 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider"
@@ -2203,7 +2410,9 @@ export const CommentNode: React.FC<CommentNodeProps> = ({
               </span>
             )}
 
-            <span style={{ color: 'var(--text-muted)' }}>• {formatRelativeTime(comment.time)}</span>
+            <span style={{ color: 'var(--text-muted)' }}>
+              • {formatRelativeTime(comment.time)}
+            </span>
 
             <button
               type="button"
@@ -2211,7 +2420,11 @@ export const CommentNode: React.FC<CommentNodeProps> = ({
               style={{ color: 'var(--text-muted)' }}
               className="ml-auto text-[11px] px-2 py-0.5 rounded hover:bg-white/5"
             >
-              [–{comment.totalDescendants > 0 ? ` ${comment.totalDescendants}` : ''}]
+              [–
+              {comment.totalDescendants > 0
+                ? ` ${comment.totalDescendants}`
+                : ''}
+              ]
             </button>
           </div>
 
@@ -2219,14 +2432,18 @@ export const CommentNode: React.FC<CommentNodeProps> = ({
           <div
             className="hn-prose"
             onClick={(e) => {
-              const target = (e.target as HTMLElement).closest('a[data-hn-item-id]');
+              const target = (e.target as HTMLElement).closest(
+                'a[data-hn-item-id]'
+              );
               if (target && onInternalHnLinkClick) {
                 e.preventDefault();
                 const id = Number(target.getAttribute('data-hn-item-id'));
                 if (id) onInternalHnLinkClick(id);
               }
             }}
-            dangerouslySetInnerHTML={{ __html: formatCommentHtml(comment.text) }}
+            dangerouslySetInnerHTML={{
+              __html: formatCommentHtml(comment.text),
+            }}
           />
 
           {/* Nested Replies or Collapsed Replies Pill */}
@@ -2242,7 +2459,9 @@ export const CommentNode: React.FC<CommentNodeProps> = ({
                   }}
                   className="mt-2 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[12px] font-semibold cursor-pointer hover:brightness-110"
                 >
-                  <span className="material-symbols-rounded text-[15px]">unfold_more</span>
+                  <span className="material-symbols-rounded text-[15px]">
+                    unfold_more
+                  </span>
                   Show {comment.totalDescendants}{' '}
                   {comment.totalDescendants === 1 ? 'reply' : 'replies'}
                 </button>
@@ -2290,7 +2509,8 @@ function filterCommentNodes(nodes: HNComment[], query: string): HNComment[] {
   for (const node of nodes) {
     const childMatches = filterCommentNodes(node.children, query);
     const selfMatches =
-      node.user.toLowerCase().includes(q) || node.text.toLowerCase().includes(q);
+      node.user.toLowerCase().includes(q) ||
+      node.text.toLowerCase().includes(q);
     if (selfMatches || childMatches.length > 0) {
       filtered.push({
         ...node,
@@ -2364,7 +2584,9 @@ export const CommentTree: React.FC<CommentTreeProps> = ({
             backgroundColor: collapseAllReplies
               ? 'color-mix(in srgb, var(--accent) 18%, transparent)'
               : 'var(--bg-surface-2)',
-            color: collapseAllReplies ? 'var(--accent)' : 'var(--text-secondary)',
+            color: collapseAllReplies
+              ? 'var(--accent)'
+              : 'var(--text-secondary)',
           }}
           className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold cursor-pointer transition"
         >
@@ -2413,7 +2635,10 @@ interface ArticleReaderViewProps {
   storyTitle: string;
 }
 
-export const ArticleReaderView: React.FC<ArticleReaderViewProps> = ({ url, storyTitle }) => {
+export const ArticleReaderView: React.FC<ArticleReaderViewProps> = ({
+  url,
+  storyTitle,
+}) => {
   const [article, setArticle] = useState<ReaderArticle | null>(null);
   const [loading, setLoading] = useState(false);
 
@@ -2454,7 +2679,9 @@ export const ArticleReaderView: React.FC<ArticleReaderViewProps> = ({ url, story
         className="py-16 text-center flex flex-col items-center gap-2"
       >
         <span className="material-symbols-rounded text-[36px]">forum</span>
-        <p>This is a text-only Hacker News discussion without an external URL.</p>
+        <p>
+          This is a text-only Hacker News discussion without an external URL.
+        </p>
       </div>
     );
   }
@@ -2506,8 +2733,12 @@ export const ArticleReaderView: React.FC<ArticleReaderViewProps> = ({ url, story
         </span>
         <div>
           <h4 className="text-lg font-semibold mb-1">{storyTitle}</h4>
-          <p style={{ color: 'var(--text-muted)' }} className="text-sm max-w-md">
-            This resource ({article?.fallbackType?.toUpperCase() || 'External Site'}) is best
+          <p
+            style={{ color: 'var(--text-muted)' }}
+            className="text-sm max-w-md"
+          >
+            This resource (
+            {article?.fallbackType?.toUpperCase() || 'External Site'}) is best
             viewed directly in its original tab.
           </p>
         </div>
@@ -2519,7 +2750,9 @@ export const ArticleReaderView: React.FC<ArticleReaderViewProps> = ({ url, story
           className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-semibold text-sm shadow hover:brightness-110 transition"
         >
           <span>Open Original Article</span>
-          <span className="material-symbols-rounded text-[18px]">north_east</span>
+          <span className="material-symbols-rounded text-[18px]">
+            north_east
+          </span>
         </a>
       </div>
     );
@@ -2534,7 +2767,10 @@ export const ArticleReaderView: React.FC<ArticleReaderViewProps> = ({ url, story
       className="p-6 md:p-8 rounded-2xl border my-2"
     >
       <div
-        style={{ color: 'var(--text-muted)', borderColor: 'var(--border-subtle)' }}
+        style={{
+          color: 'var(--text-muted)',
+          borderColor: 'var(--border-subtle)',
+        }}
         className="flex flex-wrap items-center gap-4 text-xs pb-4 mb-6 border-b"
       >
         <span className="inline-flex items-center gap-1">
@@ -2550,7 +2786,9 @@ export const ArticleReaderView: React.FC<ArticleReaderViewProps> = ({ url, story
           className="ml-auto inline-flex items-center gap-1 font-semibold"
         >
           Original URL
-          <span className="material-symbols-rounded text-[15px]">north_east</span>
+          <span className="material-symbols-rounded text-[15px]">
+            north_east
+          </span>
         </a>
       </div>
 
@@ -2619,15 +2857,32 @@ export const StoryDetailPane: React.FC<StoryDetailPaneProps> = ({
         style={{ color: 'var(--text-muted)' }}
         className="h-full flex flex-col items-center justify-center p-12 text-center gap-3"
       >
-        <span className="material-symbols-rounded text-[48px] opacity-60">newspaper</span>
-        <h3 style={{ color: 'var(--text-secondary)' }} className="text-lg font-semibold">
+        <span className="material-symbols-rounded text-[48px] opacity-60">
+          newspaper
+        </span>
+        <h3
+          style={{ color: 'var(--text-secondary)' }}
+          className="text-lg font-semibold"
+        >
           Select a story to start reading
         </h3>
         <p className="text-sm max-w-sm">
-          Use <kbd className="px-1.5 py-0.5 rounded bg-white/10 font-mono text-xs">j</kbd> /{' '}
-          <kbd className="px-1.5 py-0.5 rounded bg-white/10 font-mono text-xs">k</kbd> to navigate
-          stories, <kbd className="px-1.5 py-0.5 rounded bg-white/10 font-mono text-xs">r</kbd> for
-          Reader View, or <kbd className="px-1.5 py-0.5 rounded bg-white/10 font-mono text-xs">z</kbd>{' '}
+          Use{' '}
+          <kbd className="px-1.5 py-0.5 rounded bg-white/10 font-mono text-xs">
+            j
+          </kbd>{' '}
+          /{' '}
+          <kbd className="px-1.5 py-0.5 rounded bg-white/10 font-mono text-xs">
+            k
+          </kbd>{' '}
+          to navigate stories,{' '}
+          <kbd className="px-1.5 py-0.5 rounded bg-white/10 font-mono text-xs">
+            r
+          </kbd>{' '}
+          for Reader View, or{' '}
+          <kbd className="px-1.5 py-0.5 rounded bg-white/10 font-mono text-xs">
+            z
+          </kbd>{' '}
           for Zen Mode.
         </p>
       </div>
@@ -2642,15 +2897,24 @@ export const StoryDetailPane: React.FC<StoryDetailPaneProps> = ({
         className="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b"
       >
         <div
-          style={{ backgroundColor: 'var(--bg-surface-1)', borderColor: 'var(--border-subtle)' }}
+          style={{
+            backgroundColor: 'var(--bg-surface-1)',
+            borderColor: 'var(--border-subtle)',
+          }}
           className="inline-flex p-1 rounded-xl border"
         >
           <button
             type="button"
             onClick={() => onTabChange('comments')}
             style={{
-              backgroundColor: activeTab === 'comments' ? 'var(--bg-surface-2)' : 'transparent',
-              color: activeTab === 'comments' ? 'var(--text-primary)' : 'var(--text-muted)',
+              backgroundColor:
+                activeTab === 'comments'
+                  ? 'var(--bg-surface-2)'
+                  : 'transparent',
+              color:
+                activeTab === 'comments'
+                  ? 'var(--text-primary)'
+                  : 'var(--text-muted)',
             }}
             className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold cursor-pointer transition"
           >
@@ -2663,12 +2927,20 @@ export const StoryDetailPane: React.FC<StoryDetailPaneProps> = ({
               type="button"
               onClick={() => onTabChange('reader')}
               style={{
-                backgroundColor: activeTab === 'reader' ? 'var(--bg-surface-2)' : 'transparent',
-                color: activeTab === 'reader' ? 'var(--text-primary)' : 'var(--text-muted)',
+                backgroundColor:
+                  activeTab === 'reader'
+                    ? 'var(--bg-surface-2)'
+                    : 'transparent',
+                color:
+                  activeTab === 'reader'
+                    ? 'var(--text-primary)'
+                    : 'var(--text-muted)',
               }}
               className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold cursor-pointer transition"
             >
-              <span className="material-symbols-rounded text-[16px]">article</span>
+              <span className="material-symbols-rounded text-[16px]">
+                article
+              </span>
               Reader View
             </button>
           )}
@@ -2685,7 +2957,9 @@ export const StoryDetailPane: React.FC<StoryDetailPaneProps> = ({
             }}
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-semibold cursor-pointer"
           >
-            <span className={`material-symbols-rounded text-[16px] ${isBookmarked ? 'filled' : ''}`}>
+            <span
+              className={`material-symbols-rounded text-[16px] ${isBookmarked ? 'filled' : ''}`}
+            >
               bookmark
             </span>
             {isBookmarked ? 'Saved' : 'Save'}
@@ -2704,7 +2978,9 @@ export const StoryDetailPane: React.FC<StoryDetailPaneProps> = ({
               className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border text-xs font-semibold"
             >
               <span>Open Site</span>
-              <span className="material-symbols-rounded text-[15px]">north_east</span>
+              <span className="material-symbols-rounded text-[15px]">
+                north_east
+              </span>
             </a>
           )}
         </div>
@@ -2733,7 +3009,10 @@ export const StoryDetailPane: React.FC<StoryDetailPaneProps> = ({
           {story.domain && (
             <>
               <span>•</span>
-              <span style={{ color: 'var(--link-unvisited)' }} className="font-medium">
+              <span
+                style={{ color: 'var(--link-unvisited)' }}
+                className="font-medium"
+              >
                 {story.domain}
               </span>
             </>
@@ -2777,12 +3056,14 @@ Expected: PASS (1 passed).
 ### Task 7: Multi-Theme & Typography Studio Modal, `⌘K` Command Palette & Time-Travel Popover
 
 **Files:**
+
 - Create: `src/components/modals/AppearanceModal.tsx`
 - Create: `src/components/modals/CommandPaletteModal.tsx`
 - Create: `src/components/modals/TimeTravelPopover.tsx`
 - Create: `src/components/modals/ShortcutsModal.tsx`
 
 **Interfaces:**
+
 - Consumes: `THEMES`, `FONT_FAMILIES` from `src/lib/themes.ts`, `searchHN` from `src/lib/hn-api.ts`, `UserPreferences`, `HNStory` from `src/types/hn.ts`
 - Produces:
   - `AppearanceModal` for live switching between all 11 E-Reader & Code themes, 4 font families, font size (`14px–22px`), line width (`55ch–Full`), and muted keywords/domains
@@ -2798,7 +3079,12 @@ Create `src/components/modals/AppearanceModal.tsx`:
 'use client';
 
 import React, { useState } from 'react';
-import { FontFamilyId, LineWidthOption, ThemeId, UserPreferences } from '@/types/hn';
+import {
+  FontFamilyId,
+  LineWidthOption,
+  ThemeId,
+  UserPreferences,
+} from '@/types/hn';
 import { FONT_FAMILIES, THEMES } from '@/lib/themes';
 
 interface AppearanceModalProps {
@@ -2818,7 +3104,9 @@ export const AppearanceModal: React.FC<AppearanceModalProps> = ({
 
   if (!isOpen) return null;
 
-  const readerThemes = Object.values(THEMES).filter((t) => t.category === 'reader');
+  const readerThemes = Object.values(THEMES).filter(
+    (t) => t.category === 'reader'
+  );
   const codeThemes = Object.values(THEMES).filter((t) => t.category === 'code');
 
   return (
@@ -2837,10 +3125,15 @@ export const AppearanceModal: React.FC<AppearanceModalProps> = ({
       >
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <span style={{ color: 'var(--accent)' }} className="material-symbols-rounded">
+            <span
+              style={{ color: 'var(--accent)' }}
+              className="material-symbols-rounded"
+            >
               palette
             </span>
-            <h2 className="text-lg font-bold">Theme, Typography &amp; Filter Studio</h2>
+            <h2 className="text-lg font-bold">
+              Theme, Typography &amp; Filter Studio
+            </h2>
           </div>
           <button
             type="button"
@@ -2857,19 +3150,24 @@ export const AppearanceModal: React.FC<AppearanceModalProps> = ({
             style={{ color: 'var(--text-muted)' }}
             className="text-xs font-bold uppercase tracking-wider mb-3"
           >
-            E-Book &amp; Editorial Reader Themes (Kindle / Instapaper / Material)
+            E-Book &amp; Editorial Reader Themes (Kindle / Instapaper /
+            Material)
           </h3>
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
             {readerThemes.map((t) => (
               <button
                 key={t.id}
                 type="button"
-                onClick={() => onUpdate({ ...preferences, themeId: t.id as ThemeId })}
+                onClick={() =>
+                  onUpdate({ ...preferences, themeId: t.id as ThemeId })
+                }
                 style={{
                   backgroundColor: t.colors.bgCanvas,
                   color: t.colors.textPrimary,
                   borderColor:
-                    preferences.themeId === t.id ? t.colors.accent : t.colors.borderSubtle,
+                    preferences.themeId === t.id
+                      ? t.colors.accent
+                      : t.colors.borderSubtle,
                 }}
                 className="p-3 rounded-2xl border-2 text-left cursor-pointer transition hover:scale-[1.01]"
               >
@@ -2879,7 +3177,10 @@ export const AppearanceModal: React.FC<AppearanceModalProps> = ({
                     <span style={{ color: t.colors.accent }}>●</span>
                   )}
                 </div>
-                <div style={{ color: t.colors.textMuted }} className="text-[10px] mt-1">
+                <div
+                  style={{ color: t.colors.textMuted }}
+                  className="text-[10px] mt-1"
+                >
                   {t.inspiration}
                 </div>
               </button>
@@ -2900,12 +3201,16 @@ export const AppearanceModal: React.FC<AppearanceModalProps> = ({
               <button
                 key={t.id}
                 type="button"
-                onClick={() => onUpdate({ ...preferences, themeId: t.id as ThemeId })}
+                onClick={() =>
+                  onUpdate({ ...preferences, themeId: t.id as ThemeId })
+                }
                 style={{
                   backgroundColor: t.colors.bgCanvas,
                   color: t.colors.textPrimary,
                   borderColor:
-                    preferences.themeId === t.id ? t.colors.accent : t.colors.borderSubtle,
+                    preferences.themeId === t.id
+                      ? t.colors.accent
+                      : t.colors.borderSubtle,
                 }}
                 className="p-3 rounded-2xl border-2 text-left cursor-pointer transition hover:scale-[1.01]"
               >
@@ -2915,7 +3220,10 @@ export const AppearanceModal: React.FC<AppearanceModalProps> = ({
                     <span style={{ color: t.colors.accent }}>●</span>
                   )}
                 </div>
-                <div style={{ color: t.colors.textMuted }} className="text-[10px] mt-1">
+                <div
+                  style={{ color: t.colors.textMuted }}
+                  className="text-[10px] mt-1"
+                >
                   {t.inspiration}
                 </div>
               </button>
@@ -2944,7 +3252,9 @@ export const AppearanceModal: React.FC<AppearanceModalProps> = ({
                         ? 'var(--bg-surface-active)'
                         : 'var(--bg-surface-2)',
                     borderColor:
-                      preferences.fontFamily === fid ? 'var(--accent)' : 'var(--border-subtle)',
+                      preferences.fontFamily === fid
+                        ? 'var(--accent)'
+                        : 'var(--border-subtle)',
                   }}
                   className="px-3 py-2 rounded-xl border text-xs font-semibold cursor-pointer"
                 >
@@ -2972,21 +3282,28 @@ export const AppearanceModal: React.FC<AppearanceModalProps> = ({
               className="w-full accent-orange-500 mb-3"
             />
             <div className="flex gap-1.5">
-              {(['55ch', '65ch', '75ch', 'full'] as LineWidthOption[]).map((w) => (
-                <button
-                  key={w}
-                  type="button"
-                  onClick={() => onUpdate({ ...preferences, lineWidth: w })}
-                  style={{
-                    backgroundColor:
-                      preferences.lineWidth === w ? 'var(--accent)' : 'var(--bg-surface-2)',
-                    color: preferences.lineWidth === w ? '#fff' : 'var(--text-secondary)',
-                  }}
-                  className="flex-1 py-1 rounded-lg text-xs font-semibold cursor-pointer"
-                >
-                  {w}
-                </button>
-              ))}
+              {(['55ch', '65ch', '75ch', 'full'] as LineWidthOption[]).map(
+                (w) => (
+                  <button
+                    key={w}
+                    type="button"
+                    onClick={() => onUpdate({ ...preferences, lineWidth: w })}
+                    style={{
+                      backgroundColor:
+                        preferences.lineWidth === w
+                          ? 'var(--accent)'
+                          : 'var(--bg-surface-2)',
+                      color:
+                        preferences.lineWidth === w
+                          ? '#fff'
+                          : 'var(--text-secondary)',
+                    }}
+                    className="flex-1 py-1 rounded-lg text-xs font-semibold cursor-pointer"
+                  >
+                    {w}
+                  </button>
+                )
+              )}
             </div>
           </div>
         </div>
@@ -2997,7 +3314,9 @@ export const AppearanceModal: React.FC<AppearanceModalProps> = ({
           className="pt-4 border-t space-y-3"
         >
           <div className="flex items-center justify-between">
-            <span className="text-sm font-semibold">Auto-hide already read stories</span>
+            <span className="text-sm font-semibold">
+              Auto-hide already read stories
+            </span>
             <input
               type="checkbox"
               checked={preferences.hideReadStories}
@@ -3059,7 +3378,9 @@ export const AppearanceModal: React.FC<AppearanceModalProps> = ({
                       onClick={() =>
                         onUpdate({
                           ...preferences,
-                          mutedKeywords: preferences.mutedKeywords.filter((k) => k !== kw),
+                          mutedKeywords: preferences.mutedKeywords.filter(
+                            (k) => k !== kw
+                          ),
                         })
                       }
                       className="material-symbols-rounded text-[14px] cursor-pointer"
@@ -3138,7 +3459,10 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
           style={{ borderColor: 'var(--border-subtle)' }}
           className="flex items-center gap-3 p-4 border-b"
         >
-          <span style={{ color: 'var(--accent)' }} className="material-symbols-rounded">
+          <span
+            style={{ color: 'var(--accent)' }}
+            className="material-symbols-rounded"
+          >
             search
           </span>
           <input
@@ -3156,7 +3480,8 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
                 type="button"
                 onClick={() => setSortBy(s)}
                 style={{
-                  backgroundColor: sortBy === s ? 'var(--accent)' : 'var(--bg-surface-2)',
+                  backgroundColor:
+                    sortBy === s ? 'var(--accent)' : 'var(--bg-surface-2)',
                   color: sortBy === s ? '#fff' : 'var(--text-secondary)',
                 }}
                 className="px-2.5 py-1 rounded-lg text-xs font-semibold capitalize cursor-pointer"
@@ -3169,31 +3494,43 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
 
         <div className="max-h-[60vh] overflow-y-auto p-3 space-y-2">
           {loading && (
-            <div style={{ color: 'var(--text-muted)' }} className="py-8 text-center text-sm">
+            <div
+              style={{ color: 'var(--text-muted)' }}
+              className="py-8 text-center text-sm"
+            >
               Searching Hacker News archive...
             </div>
           )}
 
-          {!loading && results.map((story) => (
-            <button
-              key={story.id}
-              type="button"
-              onClick={() => {
-                onSelectStory(story);
-                onClose();
-              }}
-              style={{ backgroundColor: 'var(--bg-surface-2)' }}
-              className="w-full text-left p-3 rounded-2xl flex items-center justify-between gap-4 hover:brightness-110 cursor-pointer"
-            >
-              <div className="min-w-0">
-                <div className="text-sm font-semibold truncate">{story.cleanTitle}</div>
-                <div style={{ color: 'var(--text-muted)' }} className="text-xs mt-0.5">
-                  ▲ {story.points} • by {story.user} {story.domain ? `• ${story.domain}` : ''}
+          {!loading &&
+            results.map((story) => (
+              <button
+                key={story.id}
+                type="button"
+                onClick={() => {
+                  onSelectStory(story);
+                  onClose();
+                }}
+                style={{ backgroundColor: 'var(--bg-surface-2)' }}
+                className="w-full text-left p-3 rounded-2xl flex items-center justify-between gap-4 hover:brightness-110 cursor-pointer"
+              >
+                <div className="min-w-0">
+                  <div className="text-sm font-semibold truncate">
+                    {story.cleanTitle}
+                  </div>
+                  <div
+                    style={{ color: 'var(--text-muted)' }}
+                    className="text-xs mt-0.5"
+                  >
+                    ▲ {story.points} • by {story.user}{' '}
+                    {story.domain ? `• ${story.domain}` : ''}
+                  </div>
                 </div>
-              </div>
-              <span className="text-xs font-semibold shrink-0">💬 {story.commentsCount}</span>
-            </button>
-          ))}
+                <span className="text-xs font-semibold shrink-0">
+                  💬 {story.commentsCount}
+                </span>
+              </button>
+            ))}
         </div>
       </div>
     </div>
@@ -3208,7 +3545,12 @@ Create `src/components/modals/TimeTravelPopover.tsx`:
 
 import React from 'react';
 
-export type TimeTravelPreset = 'live' | 'yesterday' | 'last-week' | 'last-month' | 'one-year-ago';
+export type TimeTravelPreset =
+  | 'live'
+  | 'yesterday'
+  | 'last-week'
+  | 'last-month'
+  | 'one-year-ago';
 
 interface TimeTravelPopoverProps {
   activePreset: TimeTravelPreset;
@@ -3269,12 +3611,18 @@ interface ShortcutsModalProps {
   onClose: () => void;
 }
 
-export const ShortcutsModal: React.FC<ShortcutsModalProps> = ({ isOpen, onClose }) => {
+export const ShortcutsModal: React.FC<ShortcutsModalProps> = ({
+  isOpen,
+  onClose,
+}) => {
   if (!isOpen) return null;
 
   const shortcuts = [
     { key: 'j / k', desc: 'Select next / previous story in the feed' },
-    { key: 'r', desc: 'Toggle between Discussion Comments and Article Reader View' },
+    {
+      key: 'r',
+      desc: 'Toggle between Discussion Comments and Article Reader View',
+    },
     { key: 'z', desc: 'Toggle between Split-Pane Mode and Centered Zen Mode' },
     { key: 'b', desc: 'Bookmark / unbookmark the active story' },
     { key: 'o / Enter', desc: 'Open external story URL in a new tab' },
@@ -3299,12 +3647,19 @@ export const ShortcutsModal: React.FC<ShortcutsModalProps> = ({ isOpen, onClose 
       >
         <div className="flex items-center justify-between">
           <h2 className="text-base font-bold flex items-center gap-2">
-            <span style={{ color: 'var(--accent)' }} className="material-symbols-rounded">
+            <span
+              style={{ color: 'var(--accent)' }}
+              className="material-symbols-rounded"
+            >
               keyboard
             </span>
             Keyboard Navigation
           </h2>
-          <button type="button" onClick={onClose} className="material-symbols-rounded cursor-pointer">
+          <button
+            type="button"
+            onClick={onClose}
+            className="material-symbols-rounded cursor-pointer"
+          >
             close
           </button>
         </div>
@@ -3337,12 +3692,14 @@ export const ShortcutsModal: React.FC<ShortcutsModalProps> = ({ isOpen, onClose 
 ### Task 8: AppHeader, Adaptive Workspace Shell (Split-Pane + Zen), Keyboard Navigation & Full Verification
 
 **Files:**
+
 - Create: `src/components/layout/AppHeader.tsx`
 - Create: `src/components/layout/WorkspaceShell.tsx`
 - Create: `src/app/layout.tsx`
 - Create: `src/app/page.tsx`
 
 **Interfaces:**
+
 - Consumes: All components and services from Tasks 1–7.
 - Produces: Complete Next.js web application at `/`.
 
@@ -3355,7 +3712,10 @@ Create `src/components/layout/AppHeader.tsx`:
 
 import React from 'react';
 import { FeedType, LayoutMode } from '@/types/hn';
-import { TimeTravelPopover, TimeTravelPreset } from '@/components/modals/TimeTravelPopover';
+import {
+  TimeTravelPopover,
+  TimeTravelPreset,
+} from '@/components/modals/TimeTravelPopover';
 
 interface AppHeaderProps {
   activeFeed: FeedType;
@@ -3423,12 +3783,16 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
                 type="button"
                 onClick={() => onSelectFeed(tab.id)}
                 style={{
-                  backgroundColor: isActive ? 'var(--bg-surface-active)' : 'transparent',
+                  backgroundColor: isActive
+                    ? 'var(--bg-surface-active)'
+                    : 'transparent',
                   color: isActive ? 'var(--accent)' : 'var(--text-secondary)',
                 }}
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold cursor-pointer transition hover:bg-white/5"
               >
-                <span className={`material-symbols-rounded text-[16px] ${isActive ? 'filled' : ''}`}>
+                <span
+                  className={`material-symbols-rounded text-[16px] ${isActive ? 'filled' : ''}`}
+                >
                   {tab.icon}
                 </span>
                 <span>{tab.label}</span>
@@ -3476,7 +3840,10 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
           }}
           className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-semibold cursor-pointer"
         >
-          <span style={{ color: 'var(--accent)' }} className="material-symbols-rounded text-[16px]">
+          <span
+            style={{ color: 'var(--accent)' }}
+            className="material-symbols-rounded text-[16px]"
+          >
             palette
           </span>
           <span className="hidden sm:inline">Appearance</span>
@@ -3534,7 +3901,11 @@ import {
   ReadHistoryEntry,
   UserPreferences,
 } from '@/types/hn';
-import { DEFAULT_PREFERENCES, FONT_FAMILIES, getThemeCssVars } from '@/lib/themes';
+import {
+  DEFAULT_PREFERENCES,
+  FONT_FAMILIES,
+  getThemeCssVars,
+} from '@/lib/themes';
 import {
   fetchFeedStories,
   fetchStoryWithComments,
@@ -3558,18 +3929,22 @@ import { ShortcutsModal } from '@/components/modals/ShortcutsModal';
 import { TimeTravelPreset } from '@/components/modals/TimeTravelPopover';
 
 export const WorkspaceShell: React.FC = () => {
-  const [preferences, setPreferences] = useState<UserPreferences>(DEFAULT_PREFERENCES);
+  const [preferences, setPreferences] =
+    useState<UserPreferences>(DEFAULT_PREFERENCES);
   const [activeFeed, setActiveFeed] = useState<FeedType>('top');
   const [timeTravel, setTimeTravel] = useState<TimeTravelPreset>('live');
   const [stories, setStories] = useState<HNStory[]>([]);
   const [page, setPage] = useState(1);
   const [loadingFeed, setLoadingFeed] = useState(true);
 
-  const [selectedStory, setSelectedStory] = useState<HNStoryWithComments | null>(null);
+  const [selectedStory, setSelectedStory] =
+    useState<HNStoryWithComments | null>(null);
   const [loadingDetail, setLoadingDetail] = useState(false);
   const [activeTab, setActiveTab] = useState<DetailTab>('comments');
 
-  const [readHistory, setReadHistory] = useState<Record<number, ReadHistoryEntry>>({});
+  const [readHistory, setReadHistory] = useState<
+    Record<number, ReadHistoryEntry>
+  >({});
   const [bookmarks, setBookmarks] = useState<HNStory[]>([]);
 
   const [isSearchOpen, setIsSearchOpen] = useState(false);
@@ -3593,7 +3968,10 @@ export const WorkspaceShell: React.FC = () => {
       FONT_FAMILIES[preferences.fontFamily].cssValue
     );
     root.style.setProperty('--reader-font-size', `${preferences.fontSize}px`);
-    root.style.setProperty('--reader-line-height', String(preferences.lineHeight));
+    root.style.setProperty(
+      '--reader-line-height',
+      String(preferences.lineHeight)
+    );
     root.style.setProperty(
       '--reader-line-width',
       preferences.lineWidth === 'full' ? '100%' : preferences.lineWidth
@@ -3621,7 +3999,10 @@ export const WorkspaceShell: React.FC = () => {
 
     if (timeTravel !== 'live') {
       const day = 86400;
-      const ranges: Record<Exclude<TimeTravelPreset, 'live'>, [number, number]> = {
+      const ranges: Record<
+        Exclude<TimeTravelPreset, 'live'>,
+        [number, number]
+      > = {
         yesterday: [nowSec - 2 * day, nowSec - day],
         'last-week': [nowSec - 7 * day, nowSec],
         'last-month': [nowSec - 30 * day, nowSec],
@@ -3688,7 +4069,10 @@ export const WorkspaceShell: React.FC = () => {
     [stories, preferences, readHistory]
   );
 
-  const bookmarkedIds = useMemo(() => new Set(bookmarks.map((b) => b.id)), [bookmarks]);
+  const bookmarkedIds = useMemo(
+    () => new Set(bookmarks.map((b) => b.id)),
+    [bookmarks]
+  );
 
   // Global Vim-style Keyboard Navigation
   useEffect(() => {
@@ -3740,7 +4124,13 @@ export const WorkspaceShell: React.FC = () => {
 
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [preferences, selectedStory, visibleStories, handleSelectStory, handleUpdatePreferences]);
+  }, [
+    preferences,
+    selectedStory,
+    visibleStories,
+    handleSelectStory,
+    handleUpdatePreferences,
+  ]);
 
   return (
     <div className="min-h-screen flex flex-col">
@@ -3793,7 +4183,9 @@ export const WorkspaceShell: React.FC = () => {
               loading={loadingDetail}
               activeTab={activeTab}
               onTabChange={setActiveTab}
-              isBookmarked={selectedStory ? bookmarkedIds.has(selectedStory.id) : false}
+              isBookmarked={
+                selectedStory ? bookmarkedIds.has(selectedStory.id) : false
+              }
               onToggleBookmark={() => {
                 if (!selectedStory) return;
                 setBookmarks(toggleBookmarkStory(selectedStory).bookmarks);
@@ -3828,7 +4220,9 @@ export const WorkspaceShell: React.FC = () => {
                 }}
                 className="ml-5 mb-2 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl border text-xs font-semibold cursor-pointer"
               >
-                <span className="material-symbols-rounded text-[16px]">arrow_back</span>
+                <span className="material-symbols-rounded text-[16px]">
+                  arrow_back
+                </span>
                 Back to Story Feed
               </button>
               <StoryDetailPane

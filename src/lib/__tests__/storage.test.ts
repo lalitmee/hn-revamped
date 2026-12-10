@@ -1,16 +1,16 @@
-import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import type { HNStory } from '@/types/hn';
 import {
-  loadPreferences,
-  savePreferences,
-  markStoryAsRead,
-  getNewCommentsDelta,
-  toggleBookmarkStory,
   filterStories,
+  getNewCommentsDelta,
   hasUsedSwipe,
+  loadPreferences,
+  markStoryAsRead,
   recordSwipe,
+  savePreferences,
+  toggleBookmarkStory,
 } from '../storage';
 import { DEFAULT_PREFERENCES } from '../themes';
-import { HNStory } from '@/types/hn';
 
 const sampleStory: HNStory = {
   id: 5001,
@@ -136,7 +136,7 @@ describe('Local Storage & Filtering Service', () => {
 
   it('tracks read stories and calculates +N new comment deltas', () => {
     const history = markStoryAsRead(5001, 100);
-    expect(history[5001].lastCommentCount).toBe(100);
+    expect(history[5001]?.lastCommentCount).toBe(100);
     expect(getNewCommentsDelta(5001, 128, history)).toBe(28);
     expect(getNewCommentsDelta(5001, 95, history)).toBe(0);
     expect(getNewCommentsDelta(9999, 50, history)).toBe(0);

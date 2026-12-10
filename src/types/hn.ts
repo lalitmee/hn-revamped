@@ -1,5 +1,11 @@
 export type FeedType =
-  'top' | 'new' | 'best' | 'ask' | 'show' | 'jobs' | 'saved';
+  | 'top'
+  | 'new'
+  | 'best'
+  | 'ask'
+  | 'show'
+  | 'jobs'
+  | 'saved';
 
 export type LayoutMode = 'split' | 'zen';
 export type CardDensity = 'comfortable' | 'compact';
@@ -37,7 +43,7 @@ export type ThemeId =
   | 'gruvbox-dark'
   | 'oled-midnight';
 
-export interface ThemeColors {
+interface ThemeColors {
   bgCanvas: string;
   bgSurface1: string;
   bgSurface2: string;
@@ -60,8 +66,14 @@ export interface ThemeDefinition {
   colors: ThemeColors;
 }
 
-export type StoryBadgeType =
-  'show' | 'ask' | 'launch' | 'pdf' | 'video' | 'github' | 'audio';
+type StoryBadgeType =
+  | 'show'
+  | 'ask'
+  | 'launch'
+  | 'pdf'
+  | 'video'
+  | 'github'
+  | 'audio';
 
 export interface StoryBadge {
   type: StoryBadgeType;

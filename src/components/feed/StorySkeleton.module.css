@@ -17,7 +17,7 @@
 }
 
 .skeleton :is(article, [data-skeleton-card])::after {
-  content: '';
+  content: "";
   position: absolute;
   inset: 0;
   pointer-events: none;
@@ -51,16 +51,16 @@
    original dimensions and wrapping, but avoid tiny disconnected squares. */
 .skeleton article div:has(+ h3) > span,
 .skeleton h3 + div > span,
-.skeleton [class*='leading-tight'] > span,
+.skeleton [class*="leading-tight"] > span,
 .skeleton [data-card-title] + div > * {
   position: relative;
 }
 
 .skeleton article div:has(+ h3) > span::after,
 .skeleton h3 + div > span::after,
-.skeleton [class*='leading-tight'] > span::after,
+.skeleton [class*="leading-tight"] > span::after,
 .skeleton [data-card-title] + div > *::after {
-  content: '';
+  content: "";
   position: absolute;
   left: 0;
   right: 0;
@@ -72,20 +72,20 @@
 }
 
 .skeleton h3 + div > span > *,
-.skeleton [class*='leading-tight'] > span > *,
+.skeleton [class*="leading-tight"] > span > *,
 .skeleton [data-card-title] + div > * > * {
   visibility: hidden;
 }
 
 .skeleton button:not([data-skeleton-card]),
-.skeleton [aria-label$=' comments'],
-.skeleton div:has(> span[class~='tabular-nums']) {
+.skeleton [aria-label$=" comments"],
+.skeleton div:has(> span[class~="tabular-nums"]) {
   background: var(--skeleton-fill) !important;
 }
 
 .skeleton button:not([data-skeleton-card]) > *,
-.skeleton [aria-label$=' comments'] > *,
-.skeleton div:has(> span[class~='tabular-nums']) > * {
+.skeleton [aria-label$=" comments"] > *,
+.skeleton div:has(> span[class~="tabular-nums"]) > * {
   visibility: hidden;
 }
 

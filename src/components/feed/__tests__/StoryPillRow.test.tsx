@@ -1,13 +1,13 @@
+import { fireEvent, render, screen } from '@testing-library/react';
 import React from 'react';
-import { describe, it, expect, vi } from 'vitest';
-import { render, screen, fireEvent } from '@testing-library/react';
+import { describe, expect, it, vi } from 'vitest';
 import '@testing-library/jest-dom';
+import type { HNStory } from '@/types/hn';
 import {
-  StoryPillRow,
   formatRelativeTime,
   formatRelativeTimeConcise,
+  StoryPillRow,
 } from '../StoryPillRow';
-import { HNStory } from '@/types/hn';
 
 const mockStory: HNStory = {
   id: 42001,
@@ -170,7 +170,9 @@ describe('StoryPillRow Component', () => {
     ).toHaveLength(2);
     expect(screen.getAllByText('214')[0]).toBeInTheDocument();
 
-    fireEvent.click(screen.getAllByText(mockStory.cleanTitle)[0]);
+    const firstTitle = screen.getAllByText(mockStory.cleanTitle)[0];
+    expect(firstTitle).toBeDefined();
+    if (firstTitle) fireEvent.click(firstTitle);
     expect(onSelect).toHaveBeenCalledWith(mockStory);
   });
 

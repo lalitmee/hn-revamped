@@ -1,8 +1,9 @@
 'use client';
 
-import React from 'react';
+import type React from 'react';
 
-export interface GlassButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+export interface GlassButtonProps
+  extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: 'glass' | 'primary' | 'ghost' | 'icon';
   size?: 'sm' | 'md' | 'lg';
   icon?: string;

@@ -1,7 +1,7 @@
 'use client';
 
-import React from 'react';
-import { HNStory } from '@/types/hn';
+import type React from 'react';
+import type { HNStory } from '@/types/hn';
 
 export function formatRelativeTime(unixSeconds: number): string {
   const diffSec = Math.max(1, Math.floor(Date.now() / 1000) - unixSeconds);
@@ -17,7 +17,7 @@ export function formatRelativeTime(unixSeconds: number): string {
   const remAfterYears = diffDays % 365;
   let months = Math.floor(remAfterYears / 30);
   let resolvedYears = years;
-  let days = remAfterYears % 30;
+  const days = remAfterYears % 30;
 
   if (months >= 12) {
     resolvedYears += 1;
@@ -100,7 +100,9 @@ export const StoryPillRow: React.FC<StoryPillRowProps> = ({
   };
 
   return (
+    // biome-ignore lint/a11y/useSemanticElements: card contains nested interactive bookmark button so cannot be a native <button>
     <article
+      // biome-ignore lint/a11y/noNoninteractiveElementToInteractiveRole: interactive story card with keyboard support and nested controls
       role="button"
       tabIndex={0}
       onClick={() => onSelect(story)}
@@ -232,6 +234,7 @@ export const StoryPillRow: React.FC<StoryPillRowProps> = ({
           </div>
           <div className="flex items-center gap-1 shrink-0">
             <span
+              role="note"
               className={`h-7 px-1.5 rounded-lg inline-flex items-center gap-1 font-medium ${
                 compact ? 'text-[11.5px]' : 'text-[12.5px]'
               }`}
@@ -366,6 +369,7 @@ export const StoryPillRow: React.FC<StoryPillRowProps> = ({
                 </span>
               </button>
               <div
+                role="note"
                 style={{
                   backgroundColor: 'var(--bg-surface-2)',
                   color: 'var(--text-primary)',
@@ -488,6 +492,7 @@ export const StoryPillRow: React.FC<StoryPillRowProps> = ({
               </button>
 
               <div
+                role="note"
                 style={{
                   backgroundColor: 'var(--bg-surface-2)',
                   color: 'var(--text-primary)',

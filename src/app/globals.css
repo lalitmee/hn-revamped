@@ -1,51 +1,51 @@
-@import 'tailwindcss';
+@import "tailwindcss";
 
 /* Preloaded Local Material Symbols Rounded Icon Font (Zero FOUT) */
 @font-face {
-  font-family: 'Material Symbols Rounded';
+  font-family: "Material Symbols Rounded";
   font-style: normal;
   font-weight: 400 600;
   font-display: block;
-  src: url('/fonts/icons/MaterialSymbolsRounded.woff2') format('woff2');
+  src: url("/fonts/icons/MaterialSymbolsRounded.woff2") format("woff2");
 }
 
 /* Bundled Bookerly Webfont */
 @font-face {
-  font-family: 'Bookerly';
+  font-family: "Bookerly";
   src:
-    local('Bookerly'),
-    local('Bookerly Regular'),
-    url('/fonts/bookerly/Bookerly-Regular.ttf') format('truetype');
+    local("Bookerly"),
+    local("Bookerly Regular"),
+    url("/fonts/bookerly/Bookerly-Regular.ttf") format("truetype");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: 'Bookerly';
+  font-family: "Bookerly";
   src:
-    local('Bookerly Italic'),
-    url('/fonts/bookerly/Bookerly-Italic.ttf') format('truetype');
+    local("Bookerly Italic"),
+    url("/fonts/bookerly/Bookerly-Italic.ttf") format("truetype");
   font-weight: 400;
   font-style: italic;
   font-display: swap;
 }
 
 @font-face {
-  font-family: 'Bookerly';
+  font-family: "Bookerly";
   src:
-    local('Bookerly Bold'),
-    url('/fonts/bookerly/Bookerly-Bold.ttf') format('truetype');
+    local("Bookerly Bold"),
+    url("/fonts/bookerly/Bookerly-Bold.ttf") format("truetype");
   font-weight: 600 700;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: 'Bookerly';
+  font-family: "Bookerly";
   src:
-    local('Bookerly Bold Italic'),
-    url('/fonts/bookerly/Bookerly-BoldItalic.ttf') format('truetype');
+    local("Bookerly Bold Italic"),
+    url("/fonts/bookerly/Bookerly-BoldItalic.ttf") format("truetype");
   font-weight: 600 700;
   font-style: italic;
   font-display: swap;
@@ -64,7 +64,7 @@
   --link-visited: #a78bfa;
   --border-subtle: #262932;
   --reader-font-family:
-    'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+    "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
   --reader-font-size: 14px;
   --reader-line-height: 1.55;
   --reader-line-width: 65ch;
@@ -82,11 +82,11 @@ body {
 /* Universal pointer cursor for all interactive elements */
 button,
 a,
-[role='button'],
+[role="button"],
 select,
 summary,
-input[type='checkbox'],
-input[type='range'],
+input[type="checkbox"],
+input[type="range"],
 label[for] {
   cursor: pointer;
 }
@@ -112,9 +112,9 @@ body,
   transition: scrollbar-color 0.25s ease;
 }
 
-html[data-scrolling='true'],
-body[data-scrolling='true'],
-.custom-scrollbar[data-scrolling='true'],
+html[data-scrolling="true"],
+body[data-scrolling="true"],
+.custom-scrollbar[data-scrolling="true"],
 .custom-scrollbar:hover {
   scrollbar-color: var(--scrollbar-thumb-active) var(--scrollbar-track);
 }
@@ -143,9 +143,9 @@ body::-webkit-scrollbar-thumb,
   transition: background-color 0.25s ease;
 }
 
-html[data-scrolling='true']::-webkit-scrollbar-thumb,
-body[data-scrolling='true']::-webkit-scrollbar-thumb,
-.custom-scrollbar[data-scrolling='true']::-webkit-scrollbar-thumb {
+html[data-scrolling="true"]::-webkit-scrollbar-thumb,
+body[data-scrolling="true"]::-webkit-scrollbar-thumb,
+.custom-scrollbar[data-scrolling="true"]::-webkit-scrollbar-thumb {
   background-color: var(--scrollbar-thumb-active);
 }
 
@@ -216,7 +216,7 @@ body::-webkit-scrollbar-thumb:hover,
     rgb(255 255 255 / 22%) 50%,
     transparent 70%
   );
-  content: '';
+  content: "";
   animation: swipeHintShimmer 2.4s ease-in-out infinite;
   pointer-events: none;
 }
@@ -495,27 +495,27 @@ body::-webkit-scrollbar-thumb:hover,
     view-transition-name: appearance-tab-panel;
   }
 
-  :root[data-appearance-tab-direction='forward']::view-transition-old(
-      appearance-tab-panel
-    ) {
+  :root[data-appearance-tab-direction="forward"]::view-transition-old(
+    appearance-tab-panel
+  ) {
     animation: appearanceTabExitToLeft 220ms cubic-bezier(0.2, 0, 0, 1) both;
   }
 
-  :root[data-appearance-tab-direction='forward']::view-transition-new(
-      appearance-tab-panel
-    ) {
+  :root[data-appearance-tab-direction="forward"]::view-transition-new(
+    appearance-tab-panel
+  ) {
     animation: appearanceTabEnterFromRight 220ms cubic-bezier(0.2, 0, 0, 1) both;
   }
 
-  :root[data-appearance-tab-direction='backward']::view-transition-old(
-      appearance-tab-panel
-    ) {
+  :root[data-appearance-tab-direction="backward"]::view-transition-old(
+    appearance-tab-panel
+  ) {
     animation: appearanceTabExitToRight 220ms cubic-bezier(0.2, 0, 0, 1) both;
   }
 
-  :root[data-appearance-tab-direction='backward']::view-transition-new(
-      appearance-tab-panel
-    ) {
+  :root[data-appearance-tab-direction="backward"]::view-transition-new(
+    appearance-tab-panel
+  ) {
     animation: appearanceTabEnterFromLeft 220ms cubic-bezier(0.2, 0, 0, 1) both;
   }
 }
@@ -560,7 +560,7 @@ body::-webkit-scrollbar-thumb:hover,
 
 button.liquid-glass:hover:not(:disabled),
 a.liquid-glass:hover,
-[role='switch'].liquid-glass:hover {
+[role="switch"].liquid-glass:hover {
   background-color: color-mix(
     in srgb,
     var(--text-primary) 8%,
@@ -586,13 +586,13 @@ a.liquid-glass:hover,
   box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.45);
 }
 
-[data-theme-mode='light'] .liquid-glass-elevated {
+[data-theme-mode="light"] .liquid-glass-elevated {
   background-color: color-mix(in srgb, var(--bg-surface-1) 96%, #ffffff 4%);
   border: 1px solid var(--border-subtle);
   box-shadow: 0 12px 32px -4px rgba(15, 23, 42, 0.12);
 }
 
-[data-theme-mode='light'] .liquid-glass-modal {
+[data-theme-mode="light"] .liquid-glass-modal {
   background-color: var(--bg-surface-1);
   border: 1px solid var(--border-subtle);
   box-shadow: 0 24px 48px -12px rgba(15, 23, 42, 0.18);
@@ -732,7 +732,7 @@ button.liquid-glass-primary:hover:not(:disabled) {
 
 @layer base {
   .material-symbols-rounded {
-    font-family: 'Material Symbols Rounded';
+    font-family: "Material Symbols Rounded", sans-serif;
     font-weight: normal;
     font-style: normal;
     font-size: 20px;
@@ -750,20 +750,20 @@ button.liquid-glass-primary:hover:not(:disabled) {
     overflow: hidden;
     flex-shrink: 0;
     font-variation-settings:
-      'FILL' 0,
-      'wght' 450,
-      'GRAD' 0,
-      'opsz' 20;
+      "FILL" 0,
+      "wght" 450,
+      "GRAD" 0,
+      "opsz" 20;
     user-select: none;
   }
 }
 
 .material-symbols-rounded.filled {
   font-variation-settings:
-    'FILL' 1,
-    'wght' 500,
-    'GRAD' 0,
-    'opsz' 20;
+    "FILL" 1,
+    "wght" 500,
+    "GRAD" 0,
+    "opsz" 20;
 }
 
 /* Thoughtful Semantic Link Rules for Comments & Article Reader */
@@ -862,14 +862,14 @@ button.liquid-glass-primary:hover:not(:disabled) {
   border-radius: 10px;
   padding: 12px 16px;
   overflow-x: auto;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: "JetBrains Mono", monospace;
   font-size: 0.88em;
   margin: 0.9em 0;
 }
 
 .hn-prose code,
 .hn-article-body code {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: "JetBrains Mono", monospace;
   background-color: var(--bg-surface-2);
   padding: 2px 5px;
   border-radius: 5px;
@@ -893,7 +893,7 @@ button.liquid-glass-primary:hover:not(:disabled) {
     box-shadow 220ms ease;
 }
 
-.hn-article-body [data-tts-active='true'] {
+.hn-article-body [data-tts-active="true"] {
   background-color: color-mix(in srgb, var(--accent) 15%, transparent);
   box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent) 15%, transparent);
 }

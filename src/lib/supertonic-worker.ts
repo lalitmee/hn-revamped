@@ -76,7 +76,7 @@ async function drainQueue() {
           1.05
         );
         const audio = new Float32Array(
-          wav.slice(0, Math.floor(model.sampleRate * duration[0]))
+          wav.slice(0, Math.floor(model.sampleRate * (duration[0] ?? 0)))
         );
         self.postMessage(
           {

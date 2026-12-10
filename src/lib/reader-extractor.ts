@@ -1,7 +1,7 @@
 import { Readability } from '@mozilla/readability';
-import { parseHTML } from 'linkedom';
 import createDOMPurify from 'dompurify';
-import { ReaderArticle } from '@/types/hn';
+import { parseHTML } from 'linkedom';
+import type { ReaderArticle } from '@/types/hn';
 
 function getDOMPurify() {
   if (typeof window !== 'undefined') {
@@ -52,13 +52,13 @@ export function detectSpecialUrlFallback(
     }
 
     if (parsed.hostname === 'github.com') {
-      const parts = parsed.pathname.split('/').filter(Boolean);
-      if (parts.length >= 2) {
+      const [owner, repo] = parsed.pathname.split('/').filter(Boolean);
+      if (owner && repo) {
         return {
           url,
-          title: `${parts[0]}/${parts[1]}`,
+          title: `${owner}/${repo}`,
           fallbackType: 'github',
-          githubRepo: { owner: parts[0], repo: parts[1] },
+          githubRepo: { owner, repo },
           contentHtml: '',
           textContent: '',
           readingTimeMinutes: 1,

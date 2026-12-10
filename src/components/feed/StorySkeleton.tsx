@@ -1,6 +1,6 @@
-import React from 'react';
+import type React from 'react';
+import type { HNStory } from '@/types/hn';
 import { StoryPillRow } from './StoryPillRow';
-import { HNStory } from '@/types/hn';
 import styles from './StorySkeleton.module.css';
 
 const noop = () => {};

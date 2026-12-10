@@ -1,10 +1,11 @@
 'use client';
 
-import React, { useState, useEffect, startTransition } from 'react';
-import { HNComment } from '@/types/hn';
-import { formatCommentHtml } from '@/lib/html-sanitizer';
+import type React from 'react';
+import { startTransition, useEffect, useState } from 'react';
 import { formatRelativeTime } from '@/components/feed/StoryPillRow';
 import { SafeViewTransition } from '@/components/ui/ViewTransitionWrapper';
+import { formatCommentHtml } from '@/lib/html-sanitizer';
+import type { HNComment } from '@/types/hn';
 
 export type ThreadCollapseMode = 'expanded' | 'root-only' | 'collapse-all';
 
@@ -59,6 +60,7 @@ export const CommentNode: React.FC<CommentNodeProps> = ({
     setVisibleDirectReplies(initialSiblingReplies);
   }, [maxAllowedDepth, initialSiblingReplies]);
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: modeVersion intentionally re-triggers collapse state sync
   useEffect(() => {
     if (collapseMode === 'collapse-all') {
       setIsCollapsed(true);
@@ -97,6 +99,7 @@ export const CommentNode: React.FC<CommentNodeProps> = ({
 
   return (
     <SafeViewTransition>
+      {/* biome-ignore lint/a11y/noStaticElementInteractions: becomes interactive button only when collapsed, with matching role, tabIndex, and onKeyDown */}
       <div
         role={isCollapsed ? 'button' : undefined}
         tabIndex={isCollapsed ? 0 : undefined}
@@ -333,6 +336,8 @@ export const CommentNode: React.FC<CommentNodeProps> = ({
             >
               <div className="overflow-hidden min-h-0">
                 {/* Comment Prose Body */}
+                {/* biome-ignore lint/a11y/noStaticElementInteractions: delegated click interception for internal HN anchor links */}
+                {/* biome-ignore lint/a11y/useKeyWithClickEvents: native anchor elements handle keyboard activation */}
                 <div
                   className={`hn-prose ${compact ? 'hn-prose-compact' : ''}`}
                   onClick={(e) => {
@@ -345,6 +350,7 @@ export const CommentNode: React.FC<CommentNodeProps> = ({
                       if (id) onInternalHnLinkClick(id);
                     }
                   }}
+                  // biome-ignore lint/security/noDangerouslySetInnerHtml: sanitized via formatCommentHtml (DOMPurify)
                   dangerouslySetInnerHTML={{
                     __html: formatCommentHtml(comment.text),
                   }}

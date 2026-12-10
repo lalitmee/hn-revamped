@@ -1,15 +1,16 @@
 'use client';
 
-import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import type React from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { FeedType, LayoutMode } from '@/types/hn';
 import {
   TimeTravelPopover,
-  TimeTravelPreset,
+  type TimeTravelPreset,
 } from '@/components/modals/TimeTravelPopover';
 import { GlassButton } from '@/components/ui/GlassButton';
 import { GlassSegmentedControl } from '@/components/ui/GlassSegmentedControl';
 import { MobileBottomSheet } from '@/components/ui/MobileBottomSheet';
+import type { FeedType, LayoutMode } from '@/types/hn';
 
 interface AppHeaderProps {
   activeFeed: FeedType;
@@ -112,6 +113,7 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
         </button>
       )}
       <div
+        role="img"
         aria-label="HN Revamped"
         className={`lg:hidden w-9 h-9 rounded-xl shrink-0 ${
           logoBackAnimation
@@ -169,6 +171,7 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
             onTouchStart={(event) => {
               if (event.touches.length !== 1) return;
               const touch = event.touches[0];
+              if (!touch) return;
               feedTouchStartRef.current = {
                 x: touch.clientX,
                 y: touch.clientY,
@@ -179,6 +182,7 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
               if (event.touches.length !== 1 || !feedTouchStartRef.current)
                 return;
               const touch = event.touches[0];
+              if (!touch) return;
               const dy = touch.clientY - feedTouchStartRef.current.y;
               const dx = touch.clientX - feedTouchStartRef.current.x;
               if (Math.abs(dy) > Math.abs(dx)) {
@@ -191,6 +195,7 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
               setDragOffsetY(0);
               if (!start || event.changedTouches.length !== 1) return;
               const touch = event.changedTouches[0];
+              if (!touch) return;
               const dx = touch.clientX - start.x;
               const dy = touch.clientY - start.y;
               if (Math.abs(dy) < 24 || Math.abs(dy) <= Math.abs(dx)) return;
@@ -201,6 +206,7 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
                 (index + (direction === 'up' ? 1 : -1) + FEED_TABS.length) %
                 FEED_TABS.length;
               const nextFeed = FEED_TABS[nextIndex];
+              if (!nextFeed) return;
 
               if (animationTimerRef.current) {
                 clearTimeout(animationTimerRef.current);

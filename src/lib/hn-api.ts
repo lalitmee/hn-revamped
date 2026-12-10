@@ -1,4 +1,4 @@
-import {
+import type {
   FeedType,
   HNComment,
   HNStory,
@@ -37,20 +37,17 @@ export function parseTitleAndBadges(
     title = title.replace(/^Launch HN:\s*/i, '');
   }
 
-  if (
-    /\s*[\[\(]pdf[\]\)]\s*$/i.test(title) ||
-    (url && /\.pdf($|\?)/i.test(url))
-  ) {
+  if (/\s*[[(]pdf[\])]\s*$/i.test(title) || (url && /\.pdf($|\?)/i.test(url))) {
     badges.push({ type: 'pdf', label: 'PDF', icon: 'picture_as_pdf' });
-    title = title.replace(/\s*[\[\(]pdf[\]\)]\s*$/i, '');
+    title = title.replace(/\s*[[(]pdf[\])]\s*$/i, '');
   }
 
   if (
-    /\s*[\[\(]video[\]\)]\s*$/i.test(title) ||
+    /\s*[[(]video[\])]\s*$/i.test(title) ||
     (url && /(youtube\.com\/watch|youtu\.be\/|vimeo\.com)/i.test(url))
   ) {
     badges.push({ type: 'video', label: 'Video', icon: 'play_circle' });
-    title = title.replace(/\s*[\[\(]video[\]\)]\s*$/i, '');
+    title = title.replace(/\s*[[(]video[\])]\s*$/i, '');
   }
 
   if (url && /github\.com\/[^/]+\/[^/]+/i.test(url)) {
@@ -140,7 +137,7 @@ export function getCachedStoryWithComments(
   return null;
 }
 
-export async function fetchStoryItem(id: number): Promise<HNStory | null> {
+async function fetchStoryItem(id: number): Promise<HNStory | null> {
   const cached = storyItemCache.get(id);
   if (cached && Date.now() - cached.fetchedAt < FEED_IDS_TTL_MS) {
     return cached.story;

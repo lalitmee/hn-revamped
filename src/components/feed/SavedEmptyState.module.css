@@ -55,8 +55,8 @@
 }
 
 .card button::after {
-  content: 'touch_app';
-  font-family: 'Material Symbols Rounded';
+  content: "touch_app";
+  font-family: "Material Symbols Rounded", sans-serif;
   position: absolute;
   top: 14px;
   left: 14px;
@@ -68,7 +68,7 @@
 }
 
 .card button::before {
-  content: '';
+  content: "";
   position: absolute;
   inset: 0;
   border: 2px solid var(--accent);
@@ -80,12 +80,12 @@
 @keyframes bookmark-fill {
   0%,
   54% {
-    font-variation-settings: 'FILL' 0;
+    font-variation-settings: "FILL" 0;
     color: var(--text-muted);
   }
   55%,
   100% {
-    font-variation-settings: 'FILL' 1;
+    font-variation-settings: "FILL" 1;
     color: var(--accent);
   }
 }

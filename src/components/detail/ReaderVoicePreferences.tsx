@@ -1,6 +1,7 @@
 'use client';
 
-import React, { useEffect, useRef, useState } from 'react';
+import type React from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { GlassModal } from '@/components/ui/GlassModal';
 import { MobileBottomSheet } from '@/components/ui/MobileBottomSheet';
@@ -54,6 +55,7 @@ export function ReaderVoicePreferences({
       if (!buttons?.length) return;
       const first = buttons[0];
       const last = buttons[buttons.length - 1];
+      if (!first || !last) return;
       if (event.shiftKey && document.activeElement === first) {
         event.preventDefault();
         last.focus();

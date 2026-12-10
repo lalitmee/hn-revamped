@@ -1,5 +1,5 @@
-import React from 'react';
 import { act, render, screen } from '@testing-library/react';
+import React from 'react';
 import '@testing-library/jest-dom';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { FeedTransition } from '../FeedTransition';

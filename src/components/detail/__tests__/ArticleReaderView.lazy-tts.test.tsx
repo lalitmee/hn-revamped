@@ -1,10 +1,10 @@
-import React from 'react';
-import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { act, fireEvent, render, screen, within } from '@testing-library/react';
+import React from 'react';
 import { renderToString } from 'react-dom/server';
+import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import '@testing-library/jest-dom';
-import { ArticleReaderView } from '../ArticleReaderView';
 import { TTS_FLAGS } from '@/lib/tts-flags';
+import { ArticleReaderView } from '../ArticleReaderView';
 
 const URL = 'https://example.com/article';
 const workers: Array<{
@@ -148,19 +148,19 @@ it.each([
     })
   );
   expect(workers).toHaveLength(1);
-  expect(workers[0].url).toContain(workerFile);
-  expect(workers[0].postMessage).toHaveBeenCalledWith({
+  expect(workers[0]?.url).toContain(workerFile);
+  expect(workers[0]?.postMessage).toHaveBeenCalledWith({
     type: 'load',
     id: 0,
     voice: voiceId,
   });
   expect(screen.getByRole('status')).toHaveTextContent(/Loading .* voice/);
   act(() => {
-    workers[0].onmessage?.({ data: { type: 'ready', id: 0 } } as MessageEvent);
+    workers[0]?.onmessage?.({ data: { type: 'ready', id: 0 } } as MessageEvent);
   });
   expect(screen.getByRole('status')).toHaveTextContent('Preparing speech…');
   await act(async () => {
-    workers[0].onmessage?.({
+    workers[0]?.onmessage?.({
       data: {
         type: 'audio',
         id: 1,
@@ -175,7 +175,7 @@ it.each([
   );
   expect(stickyControls).toContainElement(screen.getByRole('status'));
   unmount();
-  expect(workers[0].terminate).toHaveBeenCalled();
+  expect(workers[0]?.terminate).toHaveBeenCalled();
 });
 
 it('remembers the preferred local voice without loading it on the next visit', () => {
@@ -198,7 +198,7 @@ it('remembers the preferred local voice without loading it on the next visit', (
   expect(workers).toHaveLength(0);
   fireEvent.click(screen.getByRole('button', { name: 'Listen to article' }));
   expect(workers).toHaveLength(1);
-  expect(workers[0].url).toContain('kokoro.js');
+  expect(workers[0]?.url).toContain('kokoro.js');
   second.unmount();
 });
 
@@ -243,8 +243,8 @@ it('preloads only after opting in, restores that choice, and never generates spe
   expect(workers).toHaveLength(0);
   fireEvent.click(checkbox);
   expect(workers).toHaveLength(1);
-  expect(workers[0].postMessage).toHaveBeenCalledTimes(1);
-  expect(workers[0].postMessage).toHaveBeenCalledWith({
+  expect(workers[0]?.postMessage).toHaveBeenCalledTimes(1);
+  expect(workers[0]?.postMessage).toHaveBeenCalledWith({
     type: 'load',
     id: 0,
     voice: 'en_US-lessac-medium',
@@ -253,14 +253,14 @@ it('preloads only after opting in, restores that choice, and never generates spe
     screen.getByRole('button', { name: 'Listen to article' })
   ).toBeInTheDocument();
   first.unmount();
-  expect(workers[0].terminate).toHaveBeenCalled();
+  expect(workers[0]?.terminate).toHaveBeenCalled();
   const second = render(<ArticleReaderView url={URL} storyTitle="Test" />);
   openPreferences();
   expect(screen.getByLabelText(/Preload my preferred voice/)).toBeChecked();
   expect(workers).toHaveLength(2);
-  expect(workers[1].postMessage).toHaveBeenCalledTimes(1);
+  expect(workers[1]?.postMessage).toHaveBeenCalledTimes(1);
   fireEvent.click(screen.getByLabelText(/Preload my preferred voice/));
-  expect(workers[1].terminate).toHaveBeenCalled();
+  expect(workers[1]?.terminate).toHaveBeenCalled();
   second.unmount();
 });
 
@@ -291,7 +291,7 @@ it('restores a system voice even when native voices arrive asynchronously', () =
   );
   const { unmount } = render(<ArticleReaderView url={URL} storyTitle="Test" />);
   const updateVoices = vi.mocked(window.speechSynthesis.addEventListener).mock
-    .calls[0][1] as () => void;
+    .calls[0]?.[1] as () => void;
   window.speechSynthesis.getVoices = () =>
     [
       { voiceURI: 'native-saved', name: 'Saved', lang: 'en-US' },
@@ -315,7 +315,7 @@ it('clears the speech preparation status when playback is stopped', () => {
   );
   expect(workers).toHaveLength(1);
   act(() => {
-    workers[0].onmessage?.({ data: { type: 'ready', id: 0 } } as MessageEvent);
+    workers[0]?.onmessage?.({ data: { type: 'ready', id: 0 } } as MessageEvent);
   });
   fireEvent.keyDown(document, { key: 'Escape' });
 
@@ -432,7 +432,7 @@ it('shows voice-loading errors in the status area', () => {
     })
   );
   act(() => {
-    workers[0].onmessage?.({
+    workers[0]?.onmessage?.({
       data: { type: 'error', id: 0, message: 'Download failed.' },
     } as MessageEvent);
   });

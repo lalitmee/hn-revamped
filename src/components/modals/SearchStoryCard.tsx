@@ -1,7 +1,7 @@
-import React from 'react';
-import { HNStory } from '@/types/hn';
+import type React from 'react';
 import { formatRelativeTimeConcise } from '@/components/feed/StoryPillRow';
 import styles from '@/components/feed/StorySkeleton.module.css';
+import type { HNStory } from '@/types/hn';
 
 const publishedDateFormatter = new Intl.DateTimeFormat(undefined, {
   year: 'numeric',
@@ -100,6 +100,7 @@ export function SearchStoryCard({
           </div>
         </div>
         <span
+          role="note"
           className="shrink-0 rounded-lg px-1.5 py-0.5 inline-flex items-center gap-1 text-xs font-semibold"
           aria-label={`${story.commentsCount} comments`}
         >

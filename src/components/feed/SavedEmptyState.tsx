@@ -1,7 +1,7 @@
 import React from 'react';
+import type { HNStory } from '@/types/hn';
 import styles from './SavedEmptyState.module.css';
 import { StoryPillRow } from './StoryPillRow';
-import { HNStory } from '@/types/hn';
 
 const ignoreDemoAction = () => {};
 

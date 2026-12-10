@@ -1,29 +1,22 @@
 'use client';
 
-import React, {
-  useState,
-  useEffect,
+import type React from 'react';
+import {
+  startTransition,
   useCallback,
+  useEffect,
   useMemo,
   useRef,
-  startTransition,
+  useState,
 } from 'react';
-import {
-  DetailTab,
-  FeedType,
-  HNStory,
-  HNStoryWithComments,
-  ReadHistoryEntry,
-  UserPreferences,
-} from '@/types/hn';
+import { StoryDetailPane } from '@/components/detail/StoryDetailPane';
+import { StoryFeedPane } from '@/components/feed/StoryFeedPane';
+import { AppearanceModal } from '@/components/modals/AppearanceModal';
+import { CommandPaletteModal } from '@/components/modals/CommandPaletteModal';
+import { ShortcutsModal } from '@/components/modals/ShortcutsModal';
+import type { TimeTravelPreset } from '@/components/modals/TimeTravelPopover';
+import { GlassButton } from '@/components/ui/GlassButton';
 import { SafeViewTransition } from '@/components/ui/ViewTransitionWrapper';
-import {
-  DEFAULT_PREFERENCES,
-  FONT_FAMILIES,
-  THEMES,
-  getThemeCssVars,
-  resolveActiveThemeId,
-} from '@/lib/themes';
 import {
   fetchFeedStories,
   fetchStoryWithComments,
@@ -42,14 +35,22 @@ import {
   savePreferences,
   toggleBookmarkStory,
 } from '@/lib/storage';
+import {
+  DEFAULT_PREFERENCES,
+  FONT_FAMILIES,
+  getThemeCssVars,
+  resolveActiveThemeId,
+  THEMES,
+} from '@/lib/themes';
+import type {
+  DetailTab,
+  FeedType,
+  HNStory,
+  HNStoryWithComments,
+  ReadHistoryEntry,
+  UserPreferences,
+} from '@/types/hn';
 import { AppHeader } from './AppHeader';
-import { StoryFeedPane } from '@/components/feed/StoryFeedPane';
-import { StoryDetailPane } from '@/components/detail/StoryDetailPane';
-import { AppearanceModal } from '@/components/modals/AppearanceModal';
-import { CommandPaletteModal } from '@/components/modals/CommandPaletteModal';
-import { ShortcutsModal } from '@/components/modals/ShortcutsModal';
-import { TimeTravelPreset } from '@/components/modals/TimeTravelPopover';
-import { GlassButton } from '@/components/ui/GlassButton';
 
 export const WorkspaceShell: React.FC = () => {
   const [preferences, setPreferences] =
@@ -644,6 +645,7 @@ export const WorkspaceShell: React.FC = () => {
     )
       return;
     const touch = event.touches[0];
+    if (!touch) return;
     if (touch.clientX < 28 || touch.clientX > window.innerWidth - 28) return;
     feedTouchStartRef.current = { x: touch.clientX, y: touch.clientY };
   };
@@ -653,6 +655,7 @@ export const WorkspaceShell: React.FC = () => {
     feedTouchStartRef.current = null;
     if (!start || selectedStory || event.changedTouches.length !== 1) return;
     const touch = event.changedTouches[0];
+    if (!touch) return;
     const dx = touch.clientX - start.x;
     const dy = touch.clientY - start.y;
     if (Math.abs(dx) < 80 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
@@ -668,8 +671,10 @@ export const WorkspaceShell: React.FC = () => {
     const nextIndex =
       (feeds.indexOf(activeFeed) + (dx < 0 ? 1 : -1) + feeds.length) %
       feeds.length;
+    const nextFeed = feeds[nextIndex];
+    if (!nextFeed) return;
     suppressFeedClickUntilRef.current = Date.now() + 500;
-    handleSelectFeed(feeds[nextIndex]);
+    handleSelectFeed(nextFeed);
     recordSwipe('feed');
     setShowFeedSwipeHint(false);
   };
@@ -693,6 +698,7 @@ export const WorkspaceShell: React.FC = () => {
     )
       return;
     const touch = event.touches[0];
+    if (!touch) return;
     // Leave the screen edge to the browser's back gesture.
     touchStartRef.current =
       touch.clientX < 28 || touch.clientX > window.innerWidth - 28
@@ -705,6 +711,7 @@ export const WorkspaceShell: React.FC = () => {
     touchStartRef.current = null;
     if (!start || event.changedTouches.length !== 1) return;
     const touch = event.changedTouches[0];
+    if (!touch) return;
     const dx = touch.clientX - start.x;
     const dy = touch.clientY - start.y;
     if (Math.abs(dx) < 80 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
@@ -782,7 +789,8 @@ export const WorkspaceShell: React.FC = () => {
             : idx <= 0
               ? 0
               : idx - 1;
-        handleSelectStory(visibleStories[nextIdx]);
+        const nextStory = visibleStories[nextIdx];
+        if (nextStory) handleSelectStory(nextStory);
       }
     };
 

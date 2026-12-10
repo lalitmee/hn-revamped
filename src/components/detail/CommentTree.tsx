@@ -1,18 +1,19 @@
 'use client';
 
-import React, {
-  useState,
-  useMemo,
-  useEffect,
-  useRef,
+import type React from 'react';
+import {
   useDeferredValue,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
   useTransition,
 } from 'react';
-import { HNComment } from '@/types/hn';
-import { CommentNode, ThreadCollapseMode } from './CommentNode';
 import { GlassButton } from '@/components/ui/GlassButton';
 import { GlassSegmentedControl } from '@/components/ui/GlassSegmentedControl';
 import { SafeViewTransition } from '@/components/ui/ViewTransitionWrapper';
+import type { HNComment } from '@/types/hn';
+import { CommentNode, type ThreadCollapseMode } from './CommentNode';
 
 export function getAdaptiveThreadBudget(totalComments: number): {
   rootBatch: number;
@@ -110,6 +111,7 @@ export const CommentTree: React.FC<CommentTreeProps> = ({
   }, [isSearchOpen]);
 
   // Reset root batch count and search state when switching stories
+  // biome-ignore lint/correctness/useExhaustiveDependencies: comments reference change signals a new story's comment tree
   useEffect(() => {
     setVisibleRootCount(budget.rootBatch);
     setInternalSearchQuery('');

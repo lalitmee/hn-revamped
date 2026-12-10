@@ -1,8 +1,23 @@
 'use client';
 
-import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import type React from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
+import { CommentNode } from '@/components/detail/CommentNode';
+import { StoryPillRow } from '@/components/feed/StoryPillRow';
+import { GlassButton } from '@/components/ui/GlassButton';
+import { GlassSegmentedControl } from '@/components/ui/GlassSegmentedControl';
+import { GlassSlider } from '@/components/ui/GlassSlider';
+import { GlassSwitch } from '@/components/ui/GlassSwitch';
+import { MobileBottomSheet } from '@/components/ui/MobileBottomSheet';
+import { hasUsedSwipe, recordSwipe } from '@/lib/storage';
 import {
+  ACCENT_PRESETS,
+  DEFAULT_PREFERENCES,
+  FONT_FAMILIES,
+  THEMES,
+} from '@/lib/themes';
+import type {
   CardDensity,
   FontFamilyId,
   HNComment,
@@ -12,20 +27,7 @@ import {
   ThemeMode,
   UserPreferences,
 } from '@/types/hn';
-import {
-  ACCENT_PRESETS,
-  DEFAULT_PREFERENCES,
-  FONT_FAMILIES,
-  THEMES,
-} from '@/lib/themes';
-import { GlassSegmentedControl } from '@/components/ui/GlassSegmentedControl';
-import { GlassSlider } from '@/components/ui/GlassSlider';
-import { GlassSwitch } from '@/components/ui/GlassSwitch';
-import { GlassButton } from '@/components/ui/GlassButton';
-import { StoryPillRow } from '@/components/feed/StoryPillRow';
-import { CommentNode } from '@/components/detail/CommentNode';
-import { MobileBottomSheet } from '@/components/ui/MobileBottomSheet';
-import { hasUsedSwipe, recordSwipe } from '@/lib/storage';
+
 interface AppearanceModalProps {
   isOpen: boolean;
   preferences: UserPreferences;
@@ -152,6 +154,7 @@ export const AppearanceModal: React.FC<AppearanceModalProps> = ({
   const [keywordInput, setKeywordInput] = useState('');
   const [domainInput, setDomainInput] = useState('');
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: re-measure tab indicator when modal opens
   useLayoutEffect(() => {
     const tablist = tablistRef.current;
     const indicator = tabIndicatorRef.current;
@@ -294,8 +297,10 @@ export const AppearanceModal: React.FC<AppearanceModalProps> = ({
 
     if (nextIndex === undefined) return;
 
+    const nextTabItem = STUDIO_TABS[nextIndex];
+    if (!nextTabItem) return;
     event.preventDefault();
-    const nextTab = STUDIO_TABS[nextIndex].id;
+    const nextTab = nextTabItem.id;
     tabButtonRefs.current[nextTab]?.focus();
     selectTab(nextTab, true);
   };
@@ -455,15 +460,19 @@ export const AppearanceModal: React.FC<AppearanceModalProps> = ({
           {t.name}
         </span>
         <span className="flex items-center -space-x-1 shrink-0">
-          {[t.colors.bgSurface2, t.colors.accent, t.colors.linkUnvisited].map(
-            (c, i) => (
-              <span
-                key={i}
-                style={{ backgroundColor: c }}
-                className="w-3 h-3 rounded-full border border-black/15"
-              />
-            )
-          )}
+          {(
+            [
+              ['surface', t.colors.bgSurface2],
+              ['accent', t.colors.accent],
+              ['link', t.colors.linkUnvisited],
+            ] as const
+          ).map(([token, c]) => (
+            <span
+              key={token}
+              style={{ backgroundColor: c }}
+              className="w-3 h-3 rounded-full border border-black/15"
+            />
+          ))}
         </span>
         {sheetRow && isSelected && (
           <span aria-hidden="true" className="material-symbols-rounded">
@@ -909,6 +918,7 @@ export const AppearanceModal: React.FC<AppearanceModalProps> = ({
                 id="appearance-panel"
                 role="tabpanel"
                 aria-labelledby={`appearance-tab-${activeTab}`}
+                // biome-ignore lint/a11y/noNoninteractiveTabindex: WAI-ARIA tabpanel pattern makes panel focusable for keyboard navigation
                 tabIndex={0}
                 className="appearance-tab-panel outline-none"
               >
@@ -1369,6 +1379,7 @@ export const AppearanceModal: React.FC<AppearanceModalProps> = ({
                         },
                       ] as const
                     ).map(({ key, label, description }) => (
+                      // biome-ignore lint/a11y/useSemanticElements: flex settings row uses role="group" instead of <fieldset> for layout consistency
                       <div
                         key={key}
                         role="group"
@@ -1501,7 +1512,7 @@ export const AppearanceModal: React.FC<AppearanceModalProps> = ({
                   newCommentsDelta={0}
                   isBookmarked={true}
                   onSelect={() => {}}
-                  onToggleBookmark={(s, e) => e.stopPropagation()}
+                  onToggleBookmark={(_s, e) => e.stopPropagation()}
                 />
                 <StoryPillRow
                   story={PREVIEW_SECONDARY_STORY}
@@ -1512,7 +1523,7 @@ export const AppearanceModal: React.FC<AppearanceModalProps> = ({
                   newCommentsDelta={14}
                   isBookmarked={false}
                   onSelect={() => {}}
-                  onToggleBookmark={(s, e) => e.stopPropagation()}
+                  onToggleBookmark={(_s, e) => e.stopPropagation()}
                 />
               </div>
 

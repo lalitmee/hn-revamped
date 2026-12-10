@@ -1,7 +1,8 @@
 'use client';
 
-import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { FeedType } from '@/types/hn';
+import type React from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import type { FeedType } from '@/types/hn';
 import styles from './FeedTransition.module.css';
 
 const FEEDS: { id: FeedType; label: string; icon: string }[] = [
@@ -55,6 +56,7 @@ export function FeedTransition({
     }
   }, [feed, children, phase]);
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: feed change restarts the transition phase timer
   useEffect(() => {
     if (phase === 'idle') return;
     const timer = setTimeout(

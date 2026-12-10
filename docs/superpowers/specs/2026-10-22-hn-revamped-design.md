@@ -12,7 +12,7 @@
 
 Classic Hacker News (`news.ycombinator.com`) features exceptional community discussions and curated technical links, but suffers from a 1990s visual interface: cramped 10pt text, full-page reloads between feeds and comments, poor visual hierarchy in deeply nested threads, no dark or e-reader themes, no read-tracking, and no built-in article reader.
 
-**HN Revamped** is a fast, distraction-free, power-user web client for Hacker News inspired by the best traits of *HackerWeb*, *Modern HN*, *Apollo*, *Readwise Reader*, *Linear*, and *Google Material Design 3*. It combines instant responsiveness with effortless typography, thoughtful semantic link states, Google Material Symbols iconography, an adaptive Split-Pane / Zen workspace, and a curated multi-source Theme Studio.
+**HN Revamped** is a fast, distraction-free, power-user web client for Hacker News inspired by the best traits of _HackerWeb_, _Modern HN_, _Apollo_, _Readwise Reader_, _Linear_, and _Google Material Design 3_. It combines instant responsiveness with effortless typography, thoughtful semantic link states, Google Material Symbols iconography, an adaptive Split-Pane / Zen workspace, and a curated multi-source Theme Studio.
 
 ---
 
@@ -111,27 +111,27 @@ Every theme defines four explicit link tokens to maximize scannability in link-h
 
 Accessible via the header `palette` / `text_fields` button, with zero-flash persistence:
 
-| Category | Theme Name | Canvas (`--bg-canvas`) | Surface (`--bg-surface-1`) | Primary Ink (`--text-primary`) | Accent (`--accent`) | Unvisited Link (`--link-unvisited`) | Visited Link (`--link-visited`) |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Reader Light (Default)** | **Warm Paper** *(Readwise/Instapaper)* | `#FAF8F5` | `#F3EFEA` | `#1C1917` | `#EA580C` | `#0284C7` | `#7C3AED` |
-| **Reader E-Book** | **Kindle Sepia** | `#F4ECD8` | `#EAE0C8` | `#3B2E1E` | `#B45309` | `#0369A1` | `#6D28D9` |
-| **Reader E-Ink** | **Kobo Matte** | `#E8E6E1` | `#DDDAD3` | `#1F1F1F` | `#C2410C` | `#1D4ED8` | `#6D28D9` |
-| **Reader Day** | **Google Crisp Day** | `#F8FAFC` | `#FFFFFF` | `#0F172A` | `#EA580C` | `#2563EB` | `#7C3AED` |
-| **Reader Dark (Default)** | **Obsidian Slate** | `#0C0C0E` | `#16171B` | `#F3F4F6` | `#FB923C` | `#60A5FA` | `#A78BFA` |
-| **Code Dark** | **Catppuccin Mocha** | `#1E1E2E` | `#181825` | `#CDD6F4` | `#FAB387` | `#89B4FA` | `#CBA6F7` |
-| **Code Dark** | **Solarized Dark** | `#002B36` | `#073642` | `#93A1A1` | `#CB4B16` | `#268BD2` | `#6C71C4` |
-| **Code Light** | **Solarized Light** | `#FDF6E3` | `#EEE8D5` | `#586E75` | `#CB4B16` | `#268BD2` | `#6C71C4` |
-| **Code Dark** | **Nord Frost** | `#2E3440` | `#3B4252` | `#ECEFF4` | `#D08770` | `#88C0D0` | `#B48EAD` |
-| **Code Dark** | **Gruvbox Dark** | `#282828` | `#32302F` | `#EBDBB2` | `#FE8019` | `#83A598` | `#D3869B` |
-| **Reader OLED** | **True OLED Midnight** | `#000000` | `#0A0A0C` | `#FAFAFA` | `#F97316` | `#38BDF8` | `#C084FC` |
+| Category                   | Theme Name                             | Canvas (`--bg-canvas`) | Surface (`--bg-surface-1`) | Primary Ink (`--text-primary`) | Accent (`--accent`) | Unvisited Link (`--link-unvisited`) | Visited Link (`--link-visited`) |
+| :------------------------- | :------------------------------------- | :--------------------- | :------------------------- | :----------------------------- | :------------------ | :---------------------------------- | :------------------------------ |
+| **Reader Light (Default)** | **Warm Paper** _(Readwise/Instapaper)_ | `#FAF8F5`              | `#F3EFEA`                  | `#1C1917`                      | `#EA580C`           | `#0284C7`                           | `#7C3AED`                       |
+| **Reader E-Book**          | **Kindle Sepia**                       | `#F4ECD8`              | `#EAE0C8`                  | `#3B2E1E`                      | `#B45309`           | `#0369A1`                           | `#6D28D9`                       |
+| **Reader E-Ink**           | **Kobo Matte**                         | `#E8E6E1`              | `#DDDAD3`                  | `#1F1F1F`                      | `#C2410C`           | `#1D4ED8`                           | `#6D28D9`                       |
+| **Reader Day**             | **Google Crisp Day**                   | `#F8FAFC`              | `#FFFFFF`                  | `#0F172A`                      | `#EA580C`           | `#2563EB`                           | `#7C3AED`                       |
+| **Reader Dark (Default)**  | **Obsidian Slate**                     | `#0C0C0E`              | `#16171B`                  | `#F3F4F6`                      | `#FB923C`           | `#60A5FA`                           | `#A78BFA`                       |
+| **Code Dark**              | **Catppuccin Mocha**                   | `#1E1E2E`              | `#181825`                  | `#CDD6F4`                      | `#FAB387`           | `#89B4FA`                           | `#CBA6F7`                       |
+| **Code Dark**              | **Solarized Dark**                     | `#002B36`              | `#073642`                  | `#93A1A1`                      | `#CB4B16`           | `#268BD2`                           | `#6C71C4`                       |
+| **Code Light**             | **Solarized Light**                    | `#FDF6E3`              | `#EEE8D5`                  | `#586E75`                      | `#CB4B16`           | `#268BD2`                           | `#6C71C4`                       |
+| **Code Dark**              | **Nord Frost**                         | `#2E3440`              | `#3B4252`                  | `#ECEFF4`                      | `#D08770`           | `#88C0D0`                           | `#B48EAD`                       |
+| **Code Dark**              | **Gruvbox Dark**                       | `#282828`              | `#32302F`                  | `#EBDBB2`                      | `#FE8019`           | `#83A598`                           | `#D3869B`                       |
+| **Reader OLED**            | **True OLED Midnight**                 | `#000000`              | `#0A0A0C`                  | `#FAFAFA`                      | `#F97316`           | `#38BDF8`                           | `#C084FC`                       |
 
 #### Typography Controls
 
 - **Font Families:**
-  - *Sans (Default):* `Plus Jakarta Sans` / `Inter`
-  - *Editorial Serif:* `Newsreader` / `Charter`
-  - *Hyperlegible:* `Atkinson Hyperlegible`
-  - *Developer Mono:* `JetBrains Mono`
+  - _Sans (Default):_ `Plus Jakarta Sans` / `Inter`
+  - _Editorial Serif:_ `Newsreader` / `Charter`
+  - _Hyperlegible:_ `Atkinson Hyperlegible`
+  - _Developer Mono:_ `JetBrains Mono`
 - **Adjustable Scales:**
   - **Font Size:** `14px` to `22px` (default `16px` for comments/articles, `17.5px` for story titles)
   - **Line Height:** `1.5`, `1.65` (default), `1.8`
@@ -215,19 +215,19 @@ src/
 
 ### 4.3 Keyboard Shortcuts Specification
 
-| Key | Action |
-| :--- | :--- |
-| `j` / `k` | Select next / previous story in the feed |
-| `J` / `K` (`Shift+j/k`) | Jump to next / previous root comment in the active thread |
-| `Enter` / `o` | Open external story link in a new tab |
-| `r` | Toggle between **Discussion Comments** and **Article Reader View** |
-| `z` | Toggle between **Split-Pane Mode** and **Centered Zen Mode** |
-| `c` | Collapse / expand the currently focused comment branch |
-| `C` (`Shift+c`) | Collapse / expand all replies in the thread (root-only scan mode) |
-| `b` | Bookmark / unbookmark the active story |
-| `/` or `⌘K` | Open Instant Search & Command Palette |
-| `t` | Open Theme & Typography Studio |
-| `?` | Open Keyboard Shortcuts Help Modal |
+| Key                     | Action                                                             |
+| :---------------------- | :----------------------------------------------------------------- |
+| `j` / `k`               | Select next / previous story in the feed                           |
+| `J` / `K` (`Shift+j/k`) | Jump to next / previous root comment in the active thread          |
+| `Enter` / `o`           | Open external story link in a new tab                              |
+| `r`                     | Toggle between **Discussion Comments** and **Article Reader View** |
+| `z`                     | Toggle between **Split-Pane Mode** and **Centered Zen Mode**       |
+| `c`                     | Collapse / expand the currently focused comment branch             |
+| `C` (`Shift+c`)         | Collapse / expand all replies in the thread (root-only scan mode)  |
+| `b`                     | Bookmark / unbookmark the active story                             |
+| `/` or `⌘K`             | Open Instant Search & Command Palette                              |
+| `t`                     | Open Theme & Typography Studio                                     |
+| `?`                     | Open Keyboard Shortcuts Help Modal                                 |
 
 ---
 

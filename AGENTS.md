@@ -19,20 +19,25 @@ Welcome to **HN Revamped**. This document defines the operating rules, technical
 Before submitting or asking to commit changes, agents must run and pass the following checks:
 
 ```bash
-# 1. Format Check (Prettier)
-pnpm format:check
+# 1. Lint & Format Check (Biome)
+pnpm check
 
 # 2. TypeScript Validation
 pnpm typecheck
 
-# 3. Test Suite (Vitest)
+# 3. Unused Code & Dependencies (Knip)
+pnpm knip
+
+# 4. Test Suite (Vitest)
 pnpm test
 
-# 4. Production Build Verification
+# 5. Production Build Verification
 pnpm build
 ```
 
-- Run `pnpm format` to automatically apply formatting to `src/` and Markdown files.
+- Run `pnpm check:write` (or `pnpm format`) to automatically apply Biome formatting and safe fixes.
+- Local Git hooks (managed by Lefthook in `lefthook.yml`) run Biome and TypeScript on `pre-commit` and enforce Conventional Commits via `commitlint` on `commit-msg`.
+- GitHub Actions CI (`.github/workflows/ci.yml`) runs the full verification suite on pull requests and pushes to `main`.
 - All 21+ unit and integration tests must pass without regressions before committing.
 
 ---

@@ -1,9 +1,9 @@
-import { afterEach, describe, it, expect, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   extractDomain,
-  parseTitleAndBadges,
-  normalizeAlgoliaCommentTree,
   fetchStoryWithComments,
+  normalizeAlgoliaCommentTree,
+  parseTitleAndBadges,
 } from '../hn-api';
 import { formatCommentHtml } from '../html-sanitizer';
 
@@ -86,9 +86,9 @@ describe('HN API Utilities & Sanitizer', () => {
     ];
     const tree = normalizeAlgoliaCommentTree(rawChildren);
     expect(tree).toHaveLength(1);
-    expect(tree[0].user).toBe('tptacek');
-    expect(tree[0].totalDescendants).toBe(1);
-    expect(tree[0].children[0].user).toBe('nathansobo');
+    expect(tree[0]?.user).toBe('tptacek');
+    expect(tree[0]?.totalDescendants).toBe(1);
+    expect(tree[0]?.children[0]?.user).toBe('nathansobo');
   });
 
   it('rewrites internal HN item URLs and marks external links cleanly', () => {

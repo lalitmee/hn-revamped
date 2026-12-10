@@ -1,6 +1,7 @@
 'use client';
 
-import React, { useEffect, useRef, useState } from 'react';
+import type React from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 
 interface MobileBottomSheetProps {
@@ -62,6 +63,7 @@ export const MobileBottomSheet: React.FC<MobileBottomSheetProps> = ({
       ];
       const first = buttons[0];
       const last = buttons[buttons.length - 1];
+      if (!first || !last) return;
       if (event.shiftKey && document.activeElement === first) {
         event.preventDefault();
         last.focus();
@@ -95,6 +97,7 @@ export const MobileBottomSheet: React.FC<MobileBottomSheetProps> = ({
       }}
       onClick={(event) => event.stopPropagation()}
     >
+      {/* biome-ignore lint/a11y/useAriaPropsSupportedByRole: aria-modal is only applied conditionally when role="dialog" is active */}
       <div
         ref={sheetRef}
         onTouchStart={(event) => {
@@ -114,6 +117,7 @@ export const MobileBottomSheet: React.FC<MobileBottomSheetProps> = ({
           )
             return;
           const touch = event.touches[0];
+          if (!touch) return;
           touchStartRef.current = { x: touch.clientX, y: touch.clientY };
         }}
         onTouchEnd={(event) => {
